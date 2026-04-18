@@ -1,0 +1,28 @@
+# Java
+*.class
+*.jar
+*.war
+target/
+.idea/
+*.iml
+
+# Python
+__pycache__/
+*.py[cod]
+venv/
+.env
+*.db
+re-as
+
+# Node
+node_modules/
+build/
+dist/
+.env.local
+
+# Docker
+*.log
+
+# IDE
+.vscode/
+.DS_Store
