@@ -18,7 +18,7 @@ re-as
 node_modules/
 build/
 dist/
-.env.local
+.env.local      
 
 # Docker
 *.log
