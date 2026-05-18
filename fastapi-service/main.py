@@ -28,6 +28,8 @@ def search_papers(q: str):
     q_encoded = quote(q)
     url = f"http://export.arxiv.org/api/query?search_query=all:{q_encoded}&max_results=5"
     response = requests.get(url)
+    print("STATUS:", response.status_code)  # ← add this
+    print("CONTENT:", response.content[:500])
     root = ET.fromstring(response.content)
     namespace = {"atom": "http://www.w3.org/2005/Atom"}
     papers = []

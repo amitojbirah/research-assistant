@@ -11,38 +11,70 @@ import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestParam;    
+import com.researchassist.backend.model.Paper;
+import com.researchassist.backend.repository.PaperRepository;
+import java.security.Principal;
+import java.util.ArrayList;
 
 
-// TODO 5: Add @RestController annotation
-// TODO 6: Add @RequestMapping("/api/papers")
 @RestController
 @RequestMapping("/api/papers")
 public class PaperController {
 
-    // TODO 7: Declare private RestTemplate field
     private RestTemplate restTemplate;
 
-    // TODO 8: Write constructor that takes RestTemplate as parameter
-    public PaperController(RestTemplate restTemplate) {
+    // TODO 1: Declare a private PaperRepository field
+    private PaperRepository paperRepository;
+    // TODO 2: Update this constructor to also accept PaperRepository as a parameter
+    //         and assign it to the field
+    public PaperController(RestTemplate restTemplate, PaperRepository paperRepository) {
         this.restTemplate = restTemplate;
+        this.paperRepository = paperRepository;
     }
 
-    // TODO 9: Write GET endpoint at "/search"
-    // - Takes a @RequestParam String query
-    // - Calls FastAPI: "http://localhost:8000/search?q=" + query
-    // - Returns List of papers
-    // Hint: restTemplate.getForObject(url, List.class)
+    // TODO 3: Add Principal principal as a second parameter to this method
+    //         (Spring injects this automatically — gives you the logged-in user)
     @GetMapping("/search")
-    public List<?> searchPapers(@RequestParam String query) {
+    public List<?> searchPapers(@RequestParam String query, Principal principal) {
         String url = "http://localhost:8000/search?q=" + query;
-        return restTemplate.getForObject(url, List.class);
+        List<Map<String, String>> results = restTemplate.getForObject(url, List.class);
+
+        // TODO 4: Create an empty List<Paper> called savedPapers
+            List<Paper> savedPapers = new ArrayList<>();
+        // TODO 5: Loop through results, for each Map<String, String> result:
+        for (Map<String, String> result : results) {
+        
+            // Step 1: pull the values out of the map
+    String title = result.get("title");
+    String summary = result.get("summary");
+    String published = result.get("published");
+    String username = principal.getName();
+
+    // Step 2: create a Paper object
+    // Your @AllArgsConstructor takes (id, title, summary, published, savedBy)
+    // Pass null for id — MongoDB generates it automatically
+    Paper paper = new Paper(null, title, summary, published, username);
+
+    // Step 3: save to MongoDB
+    Paper saved = paperRepository.save(paper);
+
+    // Step 4: add to your list
+    savedPapers.add(saved);
+        }
+
+
+        //         - get title:     result.get("title")
+        //         - get summary:   result.get("summary")
+        //         - get published: result.get("published")
+        //         - get username:  principal.getName()
+        //         - create a new Paper using those 4 values (id will be null, MongoDB generates it)
+        //         - save it:       paperRepository.save(paper)
+        //         - add it to savedPapers
+
+        // TODO 6: return savedPapers
+        return savedPapers;
     }
 
-    // TODO 10: Write GET endpoint at "/summarize"
-    // - Takes a @RequestParam String text
-    // - Calls FastAPI: "http://localhost:8000/summarize?text=" + text
-    // - Returns Map (contains the summary field)
-    // Hint: restTemplate.getForObject(url, Map.class)
     @GetMapping("/summarize")
     public Map<?,?> summarize(@RequestParam String text) {
         String url = "http://localhost:8000/summarize?text=" + text;

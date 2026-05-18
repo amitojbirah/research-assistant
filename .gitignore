@@ -13,7 +13,8 @@ venv/
 .env
 *.db
 re-as
-
+*.env
+ 
 # Node
 node_modules/
 build/
