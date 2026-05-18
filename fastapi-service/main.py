@@ -1,37 +1,36 @@
-# TODO 1: Import FastAPI
 from fastapi import FastAPI
 import requests
 import xml.etree.ElementTree as ET
-from urllib.parse import unquote, quote 
-# TODO 2: Create the FastAPI app instance
-# Hint: similar to how Spring Boot has a main application class
-# app = ???
-app= FastAPI()
+from urllib.parse import unquote, quote
+# TODO 1: Import Groq library
+# TODO 2: Import os (to read .env variables)
+# TODO 3: Import load_dotenv from dotenv library
+from groq import Groq
+import os
+from dotenv import load_dotenv
 
-# TODO 3: Create a GET endpoint at path "/"
-# that returns {"message": "FastAPI is running!"}
-# Hint: use @app.get("/")
+
+# TODO 4: Call load_dotenv() to load .env file
+load_dotenv()
+app = FastAPI()
+
+# TODO 5: Create Groq client
+# Hint: client = Groq(api_key=os.getenv("GROQ_API_KEY"))
+client = Groq(api_key=os.getenv("GROQ_API_KEY"))
+
 @app.get("/")
 def root():
-    return {"message": "running "}
-
+    return {"message": "running"}
 
 @app.get("/search")
 def search_papers(q: str):
-    q= q.replace("+", " AND ")
-    q_encoded = quote(q)  # encode spaces properly for URL
+    q = q.replace("+", " AND ")
+    q_encoded = quote(q)
     url = f"http://export.arxiv.org/api/query?search_query=all:{q_encoded}&max_results=5"
-    
-    # TODO 5: Call the ArXiv API using requests
-    # Hint: response = requests.get(url)
     response = requests.get(url)
-    
-    # TODO 6: Parse the XML response
-    # Hint: root = ET.fromstring(response.content)
+    print("STATUS:", response.status_code)  # ← add this
+    print("CONTENT:", response.content[:500])
     root = ET.fromstring(response.content)
-    
-    # TODO 7: Extract papers from XML
-    # This is provided for you - XML parsing is tricky!
     namespace = {"atom": "http://www.w3.org/2005/Atom"}
     papers = []
     for entry in root.findall("atom:entry", namespace):
@@ -40,7 +39,27 @@ def search_papers(q: str):
             "summary": entry.find("atom:summary", namespace).text,
             "published": entry.find("atom:published", namespace).text,
         })
-    
-    # TODO 8: Return the papers list
     return papers
+
+
+# TODO 6: Create a new GET endpoint at "/summarize"
+# that takes a text parameter
+# calls Groq to summarize it
+# returns the summary
+@app.get("/summarize")
+def summarize(text: str):           
     
+    # TODO 7: Call Groq API
+    # Hint:
+    # completion = client.chat.completions.create(
+    #     model="llama-3.1-8b-instant",
+    #     messages=[{"role": "user", "content": f"Summarize this research paper abstract in 3 sentences: {text}"}]
+    # )
+    completion = client.chat.completions.create(
+        model="llama-3.1-8b-instant",
+        messages=[{"role": "user", "content": f"Summarize this research paper abstract in 3 sentences: {text}"}]
+    )
+    
+    # TODO 8: Extract and return the summary
+    # Hint: completion.choices[0].message.content
+    return {"summary": completion.choices[0].message.content}

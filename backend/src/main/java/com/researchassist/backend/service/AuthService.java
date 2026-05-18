@@ -9,9 +9,13 @@ import com.researchassist.backend.util.JwtUtil;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
+import org.springframework.security.core.userdetails.UserDetails;
+import org.springframework.security.core.userdetails.UserDetailsService;
+import org.springframework.security.core.userdetails.UsernameNotFoundException;
+import java.util.ArrayList;
 
 @Service
-public class AuthService {
+public class AuthService implements UserDetailsService{
     
     @Autowired
     private UserRepository userRepository;
@@ -57,4 +61,15 @@ public class AuthService {
         
         return new AuthResponse(token, user.getEmail(), "Login successful");
     }
-}
+
+        @Override
+    public UserDetails loadUserByUsername(String email) throws UsernameNotFoundException {
+        Users user = userRepository.findByEmail(email)
+                .orElseThrow(() -> new UsernameNotFoundException("User not found: " + email));
+        return new org.springframework.security.core.userdetails.User(
+                user.getEmail(),
+                user.getPassword(),
+                new ArrayList<>()
+        );
+    
+}}
