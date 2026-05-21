@@ -74,6 +74,12 @@ public class PaperController {
         // TODO 6: return savedPapers
         return savedPapers;
     }
+    
+    @GetMapping("/ask")
+    public Map<?,?> ask(@RequestParam String question) {
+    String url = "http://localhost:8000/ask?question=" + question;
+    return restTemplate.getForObject(url, Map.class);
+    }
 
     @GetMapping("/summarize")
     public Map<?,?> summarize(@RequestParam String text) {
