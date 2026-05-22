@@ -28,11 +28,12 @@ function Ask({ token, setPage }) {
     };
 
     return (
-        <div>
+    <div className="page">
+        <div className="nav">
             <h2>Ask a Question</h2>
             <button onClick={() => setPage('search')}>Go to Search</button>
-
-           
+        </div>
+        <div className="search-bar">
             <input
                 type="text"
                 placeholder="Enter your question..."
@@ -42,16 +43,15 @@ function Ask({ token, setPage }) {
             <button onClick={handleAsk} disabled={loading}>
                 {loading ? 'Asking...' : 'Ask'}
             </button>
-
-          
-            {answer && (
-                <div>
-                    <h3>Answer:</h3>
-                    <p>{answer}</p>
-                </div>
-            )}
         </div>
-    );
+        {answer && (
+            <div className="card">
+                <h3>Answer:</h3>
+                <p>{answer}</p>
+            </div>
+        )}
+    </div>
+);
 }
 
 export default Ask;

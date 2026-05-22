@@ -16,7 +16,7 @@ function App() {
   const [token, setToken] = useState('');
   const [page, setPage] = useState('search');
   return (
-    <div className="App">
+    <div className="container">
      
 
        {!token && <Login setToken={setToken} />}

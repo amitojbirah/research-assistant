@@ -28,11 +28,12 @@ function Search({ token, setPage }) {
         }
     };
     return (
-        <div>
+    <div className="page">
+        <div className="nav">
             <h2>Search Papers</h2>
             <button onClick={() => setPage('ask')}>Go to Ask</button>
-
-            {/* TODO 5: add an input for query and a Search button */}
+        </div>
+        <div className="search-bar">
             <input
                 type="text"
                 placeholder="Enter search query..."
@@ -42,16 +43,17 @@ function Search({ token, setPage }) {
             <button onClick={handleSearch} disabled={loading}>
                 {loading ? 'Searching...' : 'Search'}
             </button>
-
-            {/* TODO 7: map through papers and display each paper's title and summary */}
+        </div>
+        <div className="papers-list">
             {papers.map((paper) => (
-                <div key={paper.id}>
+                <div className="card" key={paper.id}>
                     <h3>{paper.title}</h3>
                     <p>{paper.summary}</p>
                 </div>
             ))}
         </div>
-    );
+    </div>
+);
 }
 
 export default Search;
