@@ -20,7 +20,9 @@ node_modules/
 build/
 dist/
 .env.local      
-
+fastapi-service/chroma_db/
+build_log.txt
+frontend/requirements.txt
 # Docker
 *.log
 
