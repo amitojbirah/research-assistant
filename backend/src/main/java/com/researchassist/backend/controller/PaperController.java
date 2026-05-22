@@ -15,11 +15,15 @@ import com.researchassist.backend.model.Paper;
 import com.researchassist.backend.repository.PaperRepository;
 import java.security.Principal;
 import java.util.ArrayList;
-
+import org.springframework.beans.factory.annotation.Value;
 
 @RestController
 @RequestMapping("/api/papers")
 public class PaperController {
+
+    @Value("${fastapi.url}")
+private String fastapiUrl;
+// Then use:
 
     private RestTemplate restTemplate;
 
@@ -36,7 +40,7 @@ public class PaperController {
     //         (Spring injects this automatically — gives you the logged-in user)
     @GetMapping("/search")
     public List<?> searchPapers(@RequestParam String query, Principal principal) {
-        String url = "http://localhost:8000/search?q=" + query;
+        String url = fastapiUrl + "/search?q=" + query;
         List<Map<String, String>> results = restTemplate.getForObject(url, List.class);
 
         // TODO 4: Create an empty List<Paper> called savedPapers
@@ -77,13 +81,13 @@ public class PaperController {
     
     @GetMapping("/ask")
     public Map<?,?> ask(@RequestParam String question) {
-    String url = "http://localhost:8000/ask?question=" + question;
+    String url = fastapiUrl + "/ask?question=" + question;
     return restTemplate.getForObject(url, Map.class);
     }
 
     @GetMapping("/summarize")
     public Map<?,?> summarize(@RequestParam String text) {
-        String url = "http://localhost:8000/summarize?text=" + text;
+        String url = fastapiUrl + "/summarize?text=" + text;
         return restTemplate.getForObject(url, Map.class);
     }
 }

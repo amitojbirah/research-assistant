@@ -45,7 +45,11 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
         // TODO 4: Extract email from token
         // Hint: Use jwtUtil.extractEmail(token)
         String email = jwtUtil.extractEmail(token);
-        
+        System.out.println("=== JWT DEBUG ===");
+        System.out.println("Token: " + token.substring(0, 20) + "...");
+System.out.println("Email: " + email);
+System.out.println("Valid: " + jwtUtil.validateToken(token, email));
+System.out.println("=================");
         // TODO 5: Validate the token
         // Hint: Use jwtUtil.validateToken(token, email)
         if (jwtUtil.validateToken(token,email)) {

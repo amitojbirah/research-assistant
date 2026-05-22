@@ -1,0 +1,147 @@
+#1 [internal] load local bake definitions
+#1 reading from stdin 1.44kB done
+#1 DONE 0.0s
+
+#2 [frontend internal] load build definition from Dockerfile
+#2 transferring dockerfile: 155B done
+#2 DONE 0.0s
+
+#3 [backend internal] load build definition from Dockerfile
+#3 transferring dockerfile: 283B done
+#3 DONE 0.0s
+
+#4 [fastapi internal] load build definition from Dockerfile
+#4 transferring dockerfile: 242B done
+#4 DONE 0.0s
+
+#5 [fastapi internal] load metadata for docker.io/library/python:3.10-slim
+#5 DONE 0.3s
+
+#6 [backend internal] load metadata for docker.io/library/eclipse-temurin:17-jdk-alpine
+#6 DONE 0.3s
+
+#7 [frontend internal] load metadata for docker.io/library/node:20-alpine
+#7 DONE 0.3s
+
+#8 [fastapi internal] load .dockerignore
+#8 transferring context: 2B done
+#8 DONE 0.0s
+
+#9 [frontend internal] load .dockerignore
+#9 transferring context: 2B done
+#9 DONE 0.0s
+
+#10 [backend internal] load .dockerignore
+#10 transferring context: 2B done
+#10 DONE 0.0s
+
+#11 [fastapi internal] load build context
+#11 transferring context: 655B done
+#11 DONE 0.0s
+
+#12 [fastapi 1/5] FROM docker.io/library/python:3.10-slim@sha256:e084fc7d4b739e333832ac8ee55e5c789e0258ac6ca353674c1559b139794aa6
+#12 resolve docker.io/library/python:3.10-slim@sha256:e084fc7d4b739e333832ac8ee55e5c789e0258ac6ca353674c1559b139794aa6 0.0s done
+#12 DONE 0.0s
+
+#13 [fastapi 3/5] COPY requirements.txt .
+#13 CACHED
+
+#14 [fastapi 2/5] WORKDIR /app
+#14 CACHED
+
+#15 [fastapi 4/5] RUN pip install --no-cache-dir -r requirements.txt
+#15 CACHED
+
+#16 [fastapi 5/5] COPY . .
+#16 CACHED
+
+#17 [frontend 1/5] FROM docker.io/library/node:20-alpine@sha256:fb4cd12c85ee03686f6af5362a0b0d56d50c58a04632e6c0fb8363f609372293
+#17 resolve docker.io/library/node:20-alpine@sha256:fb4cd12c85ee03686f6af5362a0b0d56d50c58a04632e6c0fb8363f609372293 0.0s done
+#17 DONE 0.0s
+
+#18 [backend 1/7] FROM docker.io/library/eclipse-temurin:17-jdk-alpine@sha256:5d14725f0e49e19df217f6ce179039f01ca25f5f9aa958573b467312599ca246
+#18 resolve docker.io/library/eclipse-temurin:17-jdk-alpine@sha256:5d14725f0e49e19df217f6ce179039f01ca25f5f9aa958573b467312599ca246 0.0s done
+#18 DONE 0.0s
+
+#19 [backend internal] load build context
+#19 transferring context: 3.27kB done
+#19 DONE 0.0s
+
+#20 [backend 6/7] COPY src ./src
+#20 CACHED
+
+#21 [backend 3/7] COPY .mvn/ .mvn
+#21 CACHED
+
+#22 [backend 4/7] COPY mvnw pom.xml ./
+#22 CACHED
+
+#23 [backend 5/7] RUN ./mvnw dependency:go-offline
+#23 CACHED
+
+#24 [backend 2/7] WORKDIR /app
+#24 CACHED
+
+#25 [backend 7/7] RUN ./mvnw clean package -DskipTests
+#25 CACHED
+
+#26 [backend] exporting to image
+#26 exporting layers done
+#26 exporting manifest sha256:a5e0cdfbe0999bda05526b706af5ad399700d272a3141574dc50e71d2e7c5d27 done
+#26 exporting config sha256:52672e2c05ce50c9fbb4fca71c81f73383a9900b6652bb51d3a50dd72fe282e7 done
+#26 exporting attestation manifest sha256:e0fcd8f28f9c4a2affdb4de14400fb4e73b1b88dd45e370fe46188841ef3f09a 0.0s done
+#26 exporting manifest list sha256:0aa9cbc6aec3d5b61f115ad42ffba446ef426e6ced81d19c15865eeafa255ae0 0.0s done
+#26 naming to docker.io/library/research-assist-backend:latest done
+#26 unpacking to docker.io/library/research-assist-backend:latest 0.0s done
+#26 DONE 0.1s
+
+#27 [fastapi] exporting to image
+#27 exporting layers done
+#27 exporting manifest sha256:3a50040690e2dc3f606e1eb2191cea733b7c2de4c941cedc7db0e816a51e95ab done
+#27 exporting config sha256:66e3cc8aeb004268b04f5d4f5c9929f19fab15262d007b289820a02065442de2 done
+#27 exporting attestation manifest sha256:35cf07f191d8f6ce90185a4d5f528201dbffdeeefb960fd7b8af8b8da991f5f1 0.0s done
+#27 exporting manifest list sha256:90a602bb7718e17aa536e57d61df4c8d6a083ce69867ad4dc30b84d303398646 0.0s done
+#27 naming to docker.io/library/research-assist-fastapi:latest done
+#27 unpacking to docker.io/library/research-assist-fastapi:latest 0.0s done
+#27 DONE 0.1s
+
+#28 [frontend internal] load build context
+#28 ...
+
+#29 [fastapi] resolving provenance for metadata file
+#29 DONE 0.0s
+
+#30 [backend] resolving provenance for metadata file
+#30 DONE 0.0s
+
+#28 [frontend internal] load build context
+#28 transferring context: 3.08MB 1.1s done
+#28 DONE 1.1s
+
+#31 [frontend 2/5] WORKDIR /app
+#31 CACHED
+
+#32 [frontend 4/5] RUN npm install
+#32 CACHED
+
+#33 [frontend 3/5] COPY package*.json ./
+#33 CACHED
+
+#34 [frontend 5/5] COPY . .
+#34 CACHED
+
+#35 [frontend] exporting to image
+#35 exporting layers done
+#35 exporting manifest sha256:3e5d3a0c2b8ddb1f85452d520c08e9e98dd70b72d721d1eb1c778a010b287d9e done
+#35 exporting config sha256:9e0f1851d3adbf97909f231cbb4193a1f10fe4d68de8e720ca8d11786a1e698d done
+#35 exporting attestation manifest sha256:ae6bc51b961a41f514b032950b7d66dba0b821431960b9e8d6a509f7a8aadadb 0.0s done
+#35 exporting manifest list sha256:d2557b0997994dad7e78ca0ef2800b97417b315532850bf957099fe2b57e92fb done
+#35 naming to docker.io/library/research-assist-frontend:latest done
+#35 unpacking to docker.io/library/research-assist-frontend:latest done
+#35 DONE 0.1s
+
+#36 [frontend] resolving provenance for metadata file
+#36 DONE 0.0s
+ research-assist-backend  Built
+ research-assist-fastapi  Built
+ research-assist-frontend  Built

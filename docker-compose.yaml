@@ -11,7 +11,7 @@ services:
       - "3306:3306"
     volumes:
       - mysql_data:/var/lib/mysql
-  
+
   mongodb:
     image: mongo:7.0
     container_name: research-mongo
@@ -21,8 +21,38 @@ services:
     ports:
       - "27017:27017"
     volumes:
-     - mongo_data:/data/db
+      - mongo_data:/data/db
+
+  fastapi:
+    build: ./fastapi-service
+    container_name: research-fastapi
+    ports:
+      - "8000:8000"
+    env_file:
+      - ./fastapi-service/.env
+    depends_on:
+      - mongodb
+
+  backend:
+    build: ./backend
+    container_name: research-backend
+    ports:
+      - "8080:8080"
+    environment:
+      SPRING_PROFILES_ACTIVE: docker
+    depends_on:
+      - mysql
+      - mongodb
+      - fastapi
+
+  frontend:
+    build: ./frontend
+    container_name: research-frontend
+    ports:
+      - "3000:3000"
+    depends_on:
+      - backend
 
 volumes:
   mysql_data:
-  mongo_data:      
+  mongo_data:
