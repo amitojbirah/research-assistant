@@ -29,3 +29,5 @@ frontend/requirements.txt
 # IDE
 .vscode/
 .DS_Store
+# eval cache (regenerable)
+fastapi-service/eval/cache/

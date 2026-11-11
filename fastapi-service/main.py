@@ -1,7 +1,7 @@
 from fastapi import FastAPI
 import requests
 import xml.etree.ElementTree as ET
-from urllib.parse import unquote, quote
+from urllib.parse import quote
 from groq import Groq
 import os
 from dotenv import load_dotenv
@@ -21,6 +21,42 @@ client = Groq(api_key=os.getenv("GROQ_API_KEY"))
 chroma_client = chromadb.PersistentClient(path="./chroma_db")
 collection = chroma_client.get_or_create_collection(name="papers")
 embedding_model = SentenceTransformer("all-MiniLM-L6-v2")
+
+GEN_MODEL = "qwen/qwen3.8-27b"
+ASK_PROMPT = "Answer the following question based on the context:\n\nContext:\n{context}\n\nQuestion: {question}"
+SUMMARIZE_PROMPT = "Summarize this research paper abstract in 3 sentences: {text}"
+
+
+def _chat(prompt, temperature=None, max_tokens=None):
+    kwargs = {"model": GEN_MODEL, "messages": [{"role": "user", "content": prompt}]}
+    if temperature is not None:  # live endpoints pass nothing -> same request as before
+        kwargs["temperature"] = temperature
+    if max_tokens is not None:
+        kwargs["max_completion_tokens"] = max_tokens
+    return client.chat.completions.create(**kwargs).choices[0].message.content
+
+
+def paper_text(paper):
+    """The text we embed for a paper. Shared by /search and the eval indexer."""
+    return paper["title"] + " " + paper["summary"]
+
+
+def retrieve(question, k=3, coll=None):
+    """Return the metadata dicts of the k papers most similar to the question."""
+    coll = coll or collection
+    question_embedding = embedding_model.encode(question).tolist()
+    results = coll.query(query_embeddings=[question_embedding], n_results=k)
+    return results["metadatas"][0]
+
+
+def generate(question, docs, temperature=None, max_tokens=None):
+    """Answer the question using only the given papers' summaries as context."""
+    context = "\n".join(d["summary"] for d in docs)
+    return _chat(ASK_PROMPT.format(context=context, question=question), temperature, max_tokens)
+
+
+def summarize_text(text, temperature=None, max_tokens=None):
+    return _chat(SUMMARIZE_PROMPT.format(text=text), temperature, max_tokens)
 
 
 
@@ -53,9 +89,9 @@ def search_papers(q: str):
     #         - store in ChromaDB collection with a unique id and the paper as metadata
 
     for paper in papers:
-        combined_text = paper["title"] + " " + paper["summary"]
+        combined_text = paper_text(paper)
         embedding = embedding_model.encode(combined_text).tolist()
-        collection.add(
+        collection.upsert(
             ids=[paper["title"]],  # using title as unique id for simplicity
             embeddings=[embedding],
             metadatas=[paper]
@@ -71,25 +107,9 @@ def search_papers(q: str):
 
 @app.get("/ask")
 def ask(question: str):
-    question_embedding = embedding_model.encode(question).tolist()
-    results = collection.query(
-        query_embeddings=[question_embedding],
-        n_results=3
-    )
-    context = "\n".join([m["summary"] for m in results["metadatas"][0]])
-    prompt = f"Answer the following question based on the context:\n\nContext:\n{context}\n\nQuestion: {question}"
-    
-    completion = client.chat.completions.create(
-        model="llama-3.1-8b-instant",
-        messages=[{"role": "user", "content": prompt}]
-    )
-    return {"answer": completion.choices[0].message.content}
+    return {"answer": generate(question, retrieve(question, k=3))}
 
 
 @app.get("/summarize")
 def summarize(text: str):
-    completion = client.chat.completions.create(
-        model="llama-3.1-8b-instant",
-        messages=[{"role": "user", "content": f"Summarize this research paper abstract in 3 sentences: {text}"}]
-    )
-    return {"summary": completion.choices[0].message.content}
+    return {"summary": summarize_text(text)}

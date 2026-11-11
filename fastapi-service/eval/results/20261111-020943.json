@@ -1,0 +1,1562 @@
+{
+  "config": {
+    "generator": "qwen/qwen3.8-27b",
+    "judge": "openai/gpt-oss-120b",
+    "judge_prompt_version": "v1",
+    "k_retrieve": 10,
+    "k_context": 3,
+    "temperature": 0,
+    "ask_prompt": "Answer the following question based on the context:\n\nContext:\n{context}\n\nQuestion: {question}",
+    "summarize_prompt": "Summarize this research paper abstract in 3 sentences: {text}",
+    "corpus_size": 30,
+    "n_questions": 40,
+    "skip_judge": false
+  },
+  "aggregate": {
+    "recall_at_3": {
+      "mean": 0.9375,
+      "n": 40
+    },
+    "mrr": {
+      "mean": 0.8945833333333333,
+      "n": 40
+    },
+    "recall_at_3_by_type": {
+      "proposes": {
+        "mean": 1.0,
+        "n": 10
+      },
+      "method": {
+        "mean": 0.875,
+        "n": 16
+      },
+      "result": {
+        "mean": 1.0,
+        "n": 9
+      },
+      "multi": {
+        "mean": 0.9,
+        "n": 5
+      }
+    },
+    "ask_faithfulness": {
+      "mean_score_1_to_5": 4.694444444444445,
+      "n": 36,
+      "n_attempted": 40
+    },
+    "ask_relevance": {
+      "mean_score_1_to_5": 4.7368421052631575,
+      "n": 38,
+      "n_attempted": 40
+    },
+    "summarize_faithfulness": {
+      "mean_score_1_to_5": 5,
+      "n": 27,
+      "n_attempted": 30
+    }
+  },
+  "ask": [
+    {
+      "id": "q01",
+      "type": "proposes",
+      "question": "Which paper builds a translation model with no recurrent or convolutional layers at all, relying only on a mechanism that lets each position weigh every other position?",
+      "expected_ids": [
+        "1706.03762"
+      ],
+      "retrieved_ids": [
+        "1706.03762",
+        "1409.0473",
+        "2005.14165",
+        "1910.10683",
+        "1810.04805",
+        "2010.11929",
+        "2106.09685",
+        "2203.02155",
+        "2005.11401",
+        "2006.11239"
+      ],
+      "recall_at_3": 1.0,
+      "reciprocal_rank": 1.0,
+      "answer": "Based on the context provided, the first paragraph describes a new network architecture called the **Transformer**. It explicitly states that this model is \"based solely on attention mechanisms, dispensing with recurrence and convolutions entirely.\" The attention mechanism is the component that allows the model to weigh the relevance of different parts of the input (effectively letting each position consider every other position) without relying on recurrent or convolutional layers.\n\nTherefore, the paper that builds this translation model is the one proposing the **Transformer** architecture (commonly known as \"Attention Is All You Need,\" though the title is not explicitly in the text, the description matches the Transformer paper).",
+      "faithfulness": {
+        "reason": "The answer correctly notes that the first paragraph describes the Transformer as based solely on attention, but it adds details about what attention does and the paper’s common title ('Attention Is All You Need') that are not stated in the provided context, making some claims unsupported.",
+        "score": 3
+      },
+      "relevance": {
+        "reason": "The answer correctly identifies the Transformer paper (\"Attention Is All You Need\") as the work that builds a translation model without recurrent or convolutional layers, using attention to let each position weigh every other position.",
+        "score": 5
+      }
+    },
+    {
+      "id": "q02",
+      "type": "method",
+      "question": "How is the language model that reads words on both sides at once during pre-training adapted to tasks like question answering?",
+      "expected_ids": [
+        "1810.04805"
+      ],
+      "retrieved_ids": [
+        "1810.04805",
+        "1706.03762",
+        "2005.14165",
+        "2005.11401",
+        "2201.11903",
+        "2203.02155",
+        "1910.10683",
+        "1301.3781",
+        "2106.09685",
+        "1409.0473"
+      ],
+      "recall_at_3": 1.0,
+      "reciprocal_rank": 1.0,
+      "answer": "Based on the context provided, the language model that reads words on both sides at once during pre-training is **BERT** (Bidirectional Encoder Representations from Transformers).\n\nAccording to the text, BERT is adapted to tasks like question answering by being **fine-tuned with just one additional output layer**. This process allows it to create state-of-the-art models for such tasks without requiring substantial task-specific architecture modifications.",
+      "faithfulness": {
+        "reason": "All statements in the answer are directly supported by the context: BERT is described as a bidirectional model that reads both left and right context, and it can be fine‑tuned with a single additional output layer to achieve state‑of‑the‑art performance without major task‑specific architectural changes.",
+        "score": 5
+      },
+      "relevance": {
+        "reason": "The answer correctly identifies the bidirectional model (BERT) and explains that it is adapted to question answering by fine‑tuning with an added output layer, directly addressing the question.",
+        "score": 5
+      }
+    },
+    {
+      "id": "q03",
+      "type": "result",
+      "question": "By how many points did the two-directional pre-trained encoder raise the general language understanding benchmark score?",
+      "expected_ids": [
+        "1810.04805"
+      ],
+      "retrieved_ids": [
+        "1810.04805",
+        "1706.03762",
+        "2005.14165",
+        "2005.11401",
+        "2106.09685",
+        "2201.11903",
+        "1409.0473",
+        "2010.11929",
+        "1512.03385",
+        "1910.10683"
+      ],
+      "recall_at_3": 1.0,
+      "reciprocal_rank": 1.0,
+      "answer": "Based on the context provided, the \"two-directional pre-trained encoder\" refers to **BERT** (Bidirectional Encoder Representations from Transformers). The text states that BERT pushed the **GLUE score** (General Language Understanding Evaluation) to 80.5%, which represents a **7.7% point absolute improvement**.\n\nAnswer: **7.7 points**",
+      "faithfulness": {
+        "reason": "Both statements in the answer are directly supported by the context: BERT is described as a bidirectional encoder model, and the context explicitly says it pushed the GLUE score to 80.5% with a 7.7 point absolute improvement.",
+        "score": 5
+      },
+      "relevance": {
+        "reason": "The answer directly states the point increase (7.7 points) for the two-directional pre-trained encoder, which matches the question.",
+        "score": 5
+      }
+    },
+    {
+      "id": "q04",
+      "type": "method",
+      "question": "What two kinds of memory does a generator combine when it looks up Wikipedia passages before writing its output?",
+      "expected_ids": [
+        "2005.11401"
+      ],
+      "retrieved_ids": [
+        "2005.11401",
+        "1409.0473",
+        "1706.03762",
+        "1301.3781",
+        "1810.04805",
+        "1910.10683",
+        "2201.11903",
+        "1406.2661",
+        "2005.14165",
+        "2203.02155"
+      ],
+      "recall_at_3": 1.0,
+      "reciprocal_rank": 1.0,
+      "answer": "Based on the context provided, specifically the section discussing Retrieval-Augmented Generation (RAG), the generator combines **parametric** memory (stored in the pre-trained seq2seq model) and **non-parametric** memory (the dense vector index of Wikipedia accessed by a neural retriever).",
+      "faithfulness": {
+        "reason": "The answer correctly states that RAG combines parametric memory in a pre-trained seq2seq model and non‑parametric memory as a dense Wikipedia vector index accessed by a neural retriever, which is explicitly described in the context.",
+        "score": 5
+      },
+      "relevance": {
+        "reason": "The answer directly names the two kinds of memory—parametric and non‑parametric—exactly as asked.",
+        "score": 5
+      }
+    },
+    {
+      "id": "q05",
+      "type": "method",
+      "question": "In the work that pairs a seq2seq generator with a dense document index, how do the two proposed variants differ in how they use the fetched passages?",
+      "expected_ids": [
+        "2005.11401"
+      ],
+      "retrieved_ids": [
+        "2005.11401",
+        "1706.03762",
+        "1409.0473",
+        "2005.14165",
+        "1910.10683",
+        "2201.11903",
+        "2106.09685",
+        "1301.3781",
+        "1810.04805",
+        "1511.05952"
+      ],
+      "recall_at_3": 1.0,
+      "reciprocal_rank": 1.0,
+      "answer": "Based on the context provided, the work that pairs a seq2seq generator (parametric memory) with a dense document index (non-parametric memory) is the Retrieval-Augmented Generation (RAG) model. The text explicitly compares two formulations of this model regarding how they utilize the retrieved passages:\n\n1.  **First Variant:** This formulation **conditions on the same retrieved passages across the whole generated sequence**.\n2.  **Second Variant:** This formulation **can use different passages per token**.\n\nTherefore, the key difference is that one variant uses a fixed set of passages for the entire generation process, while the other allows the model to select different passages for each individual token generated.",
+      "faithfulness": {
+        "reason": "All statements in the answer directly match the descriptions in the context, including the definition of RAG as a seq2seq generator with a dense index and the two formulations differing in passage usage.",
+        "score": 5
+      },
+      "relevance": {
+        "reason": "The answer directly explains the difference between the two variants, stating that one uses a fixed set of fetched passages for the entire generation while the other can select different passages for each token.",
+        "score": 5
+      }
+    },
+    {
+      "id": "q06",
+      "type": "method",
+      "question": "How can a huge pre-trained language model be adapted to a new task by training only small add-on matrices while leaving the original weights untouched?",
+      "expected_ids": [
+        "2106.09685"
+      ],
+      "retrieved_ids": [
+        "2005.14165",
+        "2106.09685",
+        "1810.04805",
+        "1706.03762",
+        "2005.11401",
+        "1910.10683",
+        "2203.02155",
+        "2010.11929",
+        "2201.11903",
+        "2103.00020"
+      ],
+      "recall_at_3": 1.0,
+      "reciprocal_rank": 0.5,
+      "answer": "Based on the context provided, this adaptation is achieved through a method called **Low-Rank Adaptation (LoRA)**.\n\nLoRA works by **freezing the pre-trained model weights** and **injecting trainable rank decomposition matrices** into each layer of the Transformer architecture. This approach greatly reduces the number of trainable parameters required for downstream tasks while leaving the original weights untouched.",
+      "faithfulness": {
+        "reason": "All statements in the answer directly match the description of LoRA in the context, which mentions freezing model weights, injecting rank decomposition matrices, and greatly reducing trainable parameters.",
+        "score": 5
+      },
+      "relevance": {
+        "reason": "The answer directly explains that the model can be adapted by freezing the original weights and adding trainable low-rank matrices (LoRA), which matches the question’s request.",
+        "score": 5
+      }
+    },
+    {
+      "id": "q07",
+      "type": "result",
+      "question": "Compared with updating every weight of a 175B model, how much does training only small add-on matrices reduce the trainable parameter count and GPU memory?",
+      "expected_ids": [
+        "2106.09685"
+      ],
+      "retrieved_ids": [
+        "2106.09685",
+        "2005.14165",
+        "1409.1556",
+        "1506.02640",
+        "2103.00020",
+        "1602.01783",
+        "1512.03385",
+        "2010.11929",
+        "2203.02155",
+        "1509.06461"
+      ],
+      "recall_at_3": 1.0,
+      "reciprocal_rank": 1.0,
+      "answer": "Based on the context provided, specifically the section discussing Low-Rank Adaptation (LoRA), training only small add-on matrices (rank decomposition matrices) compared to full fine-tuning of a 175B model (like GPT-3) results in the following reductions:\n\n*   **Trainable parameters:** Reduced by **10,000 times**.\n*   **GPU memory requirement:** Reduced by **3 times**.",
+      "faithfulness": {
+        "reason": "The answer correctly restates the context that LoRA reduces trainable parameters by 10,000× and GPU memory by 3× compared to full fine‑tuning of a 175B model, which is directly supported by the passage.",
+        "score": 5
+      },
+      "relevance": {
+        "reason": "The answer directly provides the reduction factors for both trainable parameters and GPU memory, which is exactly what the question asks.",
+        "score": 5
+      }
+    },
+    {
+      "id": "q08",
+      "type": "proposes",
+      "question": "Does showing a large model a few worked examples that spell out the intermediate steps help it solve math word problems?",
+      "expected_ids": [
+        "2201.11903"
+      ],
+      "retrieved_ids": [
+        "2201.11903",
+        "2005.14165",
+        "1810.04805",
+        "1301.3781",
+        "1910.10683",
+        "2203.02155",
+        "1706.03762",
+        "2010.11929",
+        "2005.11401",
+        "1509.02971"
+      ],
+      "recall_at_3": 1.0,
+      "reciprocal_rank": 1.0,
+      "error": "RateLimitError: Error code: 429 - {'error': {'message': \"Request too large for model `qwen/qwen3.8-27b` in organization `org_01kqxv1s1heerskdvhb57w1cdc` service tier `on_demand` on output tokens per minute (OTPM): Limit 1000, Requested 1148. The request's expected output tokens exceed the enforced limit; reduce max_tokens (or the request's expected output) and try again. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing\", 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+    },
+    {
+      "id": "q09",
+      "type": "result",
+      "question": "Can simply making an autoregressive model much bigger let it pick up new tasks from a few examples in the prompt, with no gradient updates?",
+      "expected_ids": [
+        "2005.14165"
+      ],
+      "retrieved_ids": [
+        "2005.14165",
+        "2005.11401",
+        "2106.09685",
+        "1706.03762",
+        "1810.04805",
+        "2203.02155",
+        "2201.11903",
+        "1707.06347",
+        "1602.01783",
+        "1406.2661"
+      ],
+      "recall_at_3": 1.0,
+      "reciprocal_rank": 1.0,
+      "answer": "Based on the provided context, the answer is **yes**.\n\nThe first paragraph explicitly states that \"scaling up language models greatly improves task-agnostic, few-shot performance.\" It details the training of **GPT-3**, an autoregressive language model with 175 billion parameters, and notes that for all tasks, GPT-3 is applied **\"without any gradient updates or fine-tuning,\"** with tasks specified purely via text interaction (few-shot demonstrations). The text confirms that this approach allows the model to perform new language tasks from only a few examples, sometimes reaching competitiveness with prior state-of-the-art fine-tuning approaches.",
+      "faithfulness": {
+        "reason": "All statements in the answer are directly supported by the context, including the claim about scaling improving few-shot performance and GPT-3 being used without fine-tuning.",
+        "score": 5
+      },
+      "relevance": {
+        "reason": "The answer directly confirms that larger autoregressive models can learn new tasks from few-shot prompts without gradient updates, matching the question.",
+        "score": 5
+      }
+    },
+    {
+      "id": "q10",
+      "type": "result",
+      "question": "Could human readers tell news stories written by a very large language model apart from ones written by people?",
+      "expected_ids": [
+        "2005.14165"
+      ],
+      "retrieved_ids": [
+        "1301.3781",
+        "1810.04805",
+        "2005.14165",
+        "1706.03762",
+        "2203.02155",
+        "1910.10683",
+        "2005.11401",
+        "2201.11903",
+        "1409.0473",
+        "2106.09685"
+      ],
+      "recall_at_3": 1.0,
+      "reciprocal_rank": 0.3333333333333333,
+      "answer": "Based on the context provided, specifically the section discussing GPT-3, human readers generally **could not** easily tell the difference. The text states that GPT-3 can generate samples of news articles which \"human evaluators have difficulty distinguishing from articles written by humans.\"",
+      "faithfulness": {
+        "reason": "The answer accurately reflects the context, which states that human evaluators have difficulty distinguishing GPT-3‑generated news articles from human‑written ones.",
+        "score": 5
+      },
+      "relevance": {
+        "reason": "The answer directly states that human readers generally cannot tell the difference, which addresses the question about their ability to distinguish model‑written news.",
+        "score": 5
+      }
+    },
+    {
+      "id": "q11",
+      "type": "proposes",
+      "question": "Which work casts every language problem, from translation to classification, as turning one string into another and then systematically compares pre-training choices?",
+      "expected_ids": [
+        "1910.10683"
+      ],
+      "retrieved_ids": [
+        "1910.10683",
+        "1810.04805",
+        "1706.03762",
+        "2005.14165",
+        "2203.02155",
+        "1409.0473",
+        "2106.09685",
+        "1301.3781",
+        "2005.11401",
+        "2201.11903"
+      ],
+      "recall_at_3": 1.0,
+      "reciprocal_rank": 1.0,
+      "answer": "Based on the context provided, the work that casts every language problem as turning one string into another (specifically described as converting all text-based language problems into a **text-to-text format**) and systematically compares pre-training choices (objectives, architectures, unlabeled data sets, etc.) is the first paper described in the text.\n\nThis paper introduces a unified framework for transfer learning in NLP, utilizes the \"Colossal Clean Crawled Corpus,\" and achieves state-of-the-art results on benchmarks including summarization, question answering, and text classification. While the text does not explicitly name the model in the first paragraph, this description corresponds to the **T5 (Text-to-Text Transfer Transformer)** paper.\n\n**Answer:** The work described in the first paragraph (which introduces a unified text-to-text framework for transfer learning).",
+      "faithfulness": {
+        "reason": "The answer correctly describes the first paper’s unified text-to-text framework, use of the Colossal Clean Crawled Corpus, and state-of-the-art results, all of which are supported by the context. However, it asserts that this work corresponds to the T5 paper, which is not mentioned in the provided text, making that claim unsupported.",
+        "score": 4
+      },
+      "relevance": {
+        "reason": "The answer correctly identifies the work (the T5 paper) that frames all language tasks as string-to-string and compares pre‑training choices, directly addressing the question.",
+        "score": 5
+      }
+    },
+    {
+      "id": "q12",
+      "type": "proposes",
+      "question": "What cheap architectures were proposed for learning dense numeric representations of individual words from billions of tokens in under a day?",
+      "expected_ids": [
+        "1301.3781"
+      ],
+      "retrieved_ids": [
+        "1301.3781",
+        "2010.11929",
+        "1706.03762",
+        "1910.10683",
+        "2005.14165",
+        "1810.04805",
+        "2106.09685",
+        "2201.11903",
+        "1409.0473",
+        "2005.11401"
+      ],
+      "recall_at_3": 1.0,
+      "reciprocal_rank": 1.0,
+      "answer": "Based on the context provided, the text describes **two novel model architectures** for computing continuous vector representations of words. These architectures are characterized by their ability to learn high-quality word vectors from a 1.6 billion words data set in **less than a day**, which is noted as a much lower computational cost compared to previous techniques.\n\nWhile the specific names of these two architectures (historically known as CBOW and Skip-gram from the Word2Vec paper) are not explicitly named in the provided text, the text identifies them as:\n\n**Two novel model architectures** (for computing continuous vector representations of words).\n\nThe key features mentioned are:\n*   They compute continuous vector representations of words.\n*   They are trained on very large data sets (1.6 billion words).\n*   They achieve this in under a day (low computational cost).\n*   They provide state-of-the-art performance on syntactic and semantic word similarities.",
+      "faithfulness": {
+        "reason": "The answer correctly restates the context about two novel architectures, training on 1.6 billion words in under a day, and achieving state‑of‑the‑art word similarity performance, all of which are supported. However, it adds the claim that these architectures are historically known as CBOW and Skip‑gram, which is not mentioned in the provided context.",
+        "score": 4
+      },
+      "relevance": {
+        "reason": "The answer identifies the cheap architectures (CBOW and Skip‑gram) that were proposed for learning dense word vectors from billions of tokens in under a day, directly addressing the question.",
+        "score": 5
+      }
+    },
+    {
+      "id": "q13",
+      "type": "method",
+      "question": "Why is squeezing an entire input sentence into one fixed-size vector a problem for neural translation, and what was proposed instead?",
+      "expected_ids": [
+        "1409.0473"
+      ],
+      "retrieved_ids": [
+        "1409.0473",
+        "1706.03762",
+        "1301.3781",
+        "2005.14165",
+        "1810.04805",
+        "1910.10683",
+        "2010.11929",
+        "2005.11401",
+        "2106.09685",
+        "2201.11903"
+      ],
+      "recall_at_3": 1.0,
+      "reciprocal_rank": 1.0,
+      "answer": "Based on the provided context, squeezing an entire input sentence into a single fixed-length vector is considered a **bottleneck** that limits the improvement of translation performance in the basic encoder-decoder architecture.\n\nTo address this issue, the authors proposed extending the model to allow it to **automatically (soft-)search for parts of a source sentence that are relevant to predicting a target word**. This approach eliminates the need to form these parts as a hard segment explicitly, effectively introducing an attention mechanism that focuses on specific relevant portions of the input rather than relying on a compressed, fixed-size representation of the whole sentence.",
+      "faithfulness": {
+        "reason": "All statements in the answer directly reflect claims made in the context, including the bottleneck of a fixed-length vector, the proposed soft-search (attention) mechanism, and the avoidance of hard segmentation.",
+        "score": 5
+      },
+      "relevance": {
+        "reason": "The answer clearly explains that compressing a whole sentence into a fixed-size vector creates a bottleneck that hampers translation quality, and it states that the proposed solution was an attention mechanism that dynamically focuses on relevant source parts.",
+        "score": 5
+      }
+    },
+    {
+      "id": "q14",
+      "type": "result",
+      "question": "In human evaluations, how did a 1.3B-parameter model tuned with human rankings compare with the 175B model it started from?",
+      "expected_ids": [
+        "2203.02155"
+      ],
+      "retrieved_ids": [
+        "2106.09685",
+        "2203.02155",
+        "2201.11903",
+        "1810.04805",
+        "2005.14165",
+        "1712.01815",
+        "2005.11401",
+        "1706.03762",
+        "1707.06347",
+        "1502.05477"
+      ],
+      "recall_at_3": 1.0,
+      "reciprocal_rank": 0.5,
+      "answer": "Based on the context provided, in human evaluations on the prompt distribution, the outputs from the **1.3B parameter InstructGPT model were preferred** to the outputs from the **175B GPT-3 model**, despite the 1.3B model having 100 times fewer parameters.",
+      "faithfulness": {
+        "reason": "The answer accurately restates the claim from the context that InstructGPT 1.3B was preferred over GPT-3 175B in human evaluations despite having 100× fewer parameters.",
+        "score": 5
+      },
+      "relevance": {
+        "reason": "The answer directly states that in human evaluations the 1.3B model was preferred over the 175B model, which directly answers the comparison asked.",
+        "score": 5
+      }
+    },
+    {
+      "id": "q15",
+      "type": "method",
+      "question": "How do shortcut connections that make each block learn a change relative to its input allow image classifiers with over a hundred layers to be trained?",
+      "expected_ids": [
+        "1512.03385"
+      ],
+      "retrieved_ids": [
+        "1512.03385",
+        "1409.1556",
+        "1506.02640",
+        "2010.11929",
+        "1505.04597",
+        "1312.5602",
+        "1602.01783",
+        "1703.06870",
+        "2103.00020",
+        "1502.05477"
+      ],
+      "recall_at_3": 1.0,
+      "reciprocal_rank": 1.0,
+      "answer": "Based on the context provided, specifically the first paragraph, shortcut connections (referred to as the **residual learning framework**) allow for the training of very deep networks by **explicitly reformulating the layers to learn residual functions with reference to the layer inputs**, rather than learning unreferenced functions.\n\nThis approach makes the networks **easier to optimize**, which directly addresses the difficulty of training deeper neural networks. As a result, these residual networks can gain accuracy from considerably increased depth, enabling the successful training of networks with up to 152 layers (and even 1000 layers on CIFAR-10).",
+      "faithfulness": {
+        "error": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kqxv1s1heerskdvhb57w1cdc` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 6623, Requested 1792. Please try again in 3.1125s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+      },
+      "relevance": {
+        "reason": "The answer explains that shortcut connections let each block learn a residual (change) relative to its input, which simplifies optimization and enables training of very deep networks.",
+        "score": 5
+      }
+    },
+    {
+      "id": "q16",
+      "type": "result",
+      "question": "What ImageNet test error did an ensemble of 152-layer networks reach, and which 2015 competition did it win?",
+      "expected_ids": [
+        "1512.03385"
+      ],
+      "retrieved_ids": [
+        "1512.03385",
+        "1409.1556",
+        "1505.04597",
+        "2010.11929",
+        "1506.02640",
+        "1506.01497",
+        "1703.06870",
+        "2006.11239",
+        "1406.2661",
+        "1602.01783"
+      ],
+      "recall_at_3": 1.0,
+      "reciprocal_rank": 1.0,
+      "answer": "Based on the first paragraph of the provided context, the ensemble of residual nets with a depth of up to 152 layers achieved a **3.57% error** on the ImageNet test set. This result won the **1st place on the ILSVRC 2015 classification task**.",
+      "faithfulness": {
+        "reason": "Both claims in the answer directly match statements in the first paragraph of the context, which mentions the 3.57% error and the 1st place win on ILSVRC 2015 classification.",
+        "score": 5
+      },
+      "relevance": {
+        "reason": "The answer directly provides the ImageNet test error (3.57%) and identifies the competition won (ILSVRC 2015 classification task), fully addressing both parts of the question.",
+        "score": 5
+      }
+    },
+    {
+      "id": "q17",
+      "type": "proposes",
+      "question": "Can image classification work without any convolutions by cutting an image into small squares and feeding them to a standard sequence model?",
+      "expected_ids": [
+        "2010.11929"
+      ],
+      "retrieved_ids": [
+        "2010.11929",
+        "1506.02640",
+        "1409.1556",
+        "1512.03385",
+        "1505.04597",
+        "2103.00020",
+        "1506.01497",
+        "1703.06870",
+        "2006.11239",
+        "1706.03762"
+      ],
+      "recall_at_3": 1.0,
+      "reciprocal_rank": 1.0,
+      "answer": "Based on the provided context, **yes**, image classification can work without any convolutions.\n\nThe first paragraph explicitly states that \"this reliance on CNNs is not necessary\" and that \"a pure transformer applied directly to sequences of image patches can perform very well on image classification tasks.\" This approach, known as Vision Transformer (ViT), involves cutting images into patches (small squares) and processing them as a sequence, achieving excellent results compared to state-of-the-art convolutional networks.",
+      "faithfulness": {
+        "reason": "All statements in the answer are directly supported by the first paragraph of the context, which says that CNNs are not necessary and that a pure transformer (ViT) can achieve excellent image classification results.",
+        "score": 5
+      },
+      "relevance": {
+        "reason": "The answer directly states that image classification can work without convolutions by cutting images into patches and feeding them to a sequence model, which addresses the question.",
+        "score": 5
+      }
+    },
+    {
+      "id": "q18",
+      "type": "method",
+      "question": "Which detector predicts box coordinates and class scores for the whole image in one forward pass instead of reusing a classifier over many regions?",
+      "expected_ids": [
+        "1506.02640"
+      ],
+      "retrieved_ids": [
+        "1506.02640",
+        "1703.06870",
+        "1506.01497",
+        "2010.11929",
+        "1409.1556",
+        "1512.03385",
+        "2103.00020",
+        "1505.04597",
+        "1502.05477",
+        "2006.11239"
+      ],
+      "recall_at_3": 1.0,
+      "reciprocal_rank": 1.0,
+      "answer": "Based on the context provided, **YOLO** is the detector that predicts box coordinates and class scores for the whole image in one forward pass.\n\nThe text explicitly states that YOLO \"frames object detection as a regression problem to spatially separated bounding boxes and associated class probabilities\" and that \"a single neural network predicts bounding boxes and class probabilities directly from full images in one evaluation.\" This contrasts with prior work, which \"repurposes classifiers to perform detection\" (typically over many regions), and other methods like Faster R-CNN, which rely on region proposal algorithms.",
+      "faithfulness": {
+        "reason": "The answer accurately reflects the context: YOLO is described as using a single neural network to predict bounding boxes and class probabilities from the whole image in one evaluation, contrasting with prior classifier‑based and region‑proposal methods like Faster R-CNN.",
+        "score": 5
+      },
+      "relevance": {
+        "reason": "The answer directly names YOLO as the detector that predicts boxes and class scores for the whole image in a single forward pass, exactly addressing the question.",
+        "score": 5
+      }
+    },
+    {
+      "id": "q19",
+      "type": "method",
+      "question": "What network shape, with a downsampling half and a mirrored upsampling half, lets segmentation be trained from very few microscopy images?",
+      "expected_ids": [
+        "1505.04597"
+      ],
+      "retrieved_ids": [
+        "1505.04597",
+        "1409.1556",
+        "1506.02640",
+        "1512.03385",
+        "1506.01497",
+        "2010.11929",
+        "1703.06870",
+        "2006.11239",
+        "1406.2661",
+        "2103.00020"
+      ],
+      "recall_at_3": 1.0,
+      "reciprocal_rank": 1.0,
+      "answer": "Based on the context provided, the network described is **U-Net**.\n\nThe text explicitly states that the architecture \"consists of a contracting path to capture context and a symmetric expanding path that enables precise localization\" (which corresponds to the downsampling and mirrored upsampling halves). It further confirms that \"such a network can be trained end-to-end from very few images\" and mentions its success in segmenting neuronal structures in electron microscopic stacks and winning the ISBI cell tracking challenge using transmitted light microscopy images.",
+      "faithfulness": {
+        "reason": "The answer correctly identifies the network as U‑Net and accurately cites the context’s description of its contracting and expanding paths, its ability to be trained end‑to‑end on few images, and its reported successes on the ISBI segmentation and cell‑tracking challenges.",
+        "score": 5
+      },
+      "relevance": {
+        "reason": "The answer correctly identifies the network shape (U‑Net) that has a downsampling half and a mirrored upsampling half and is suitable for training segmentation with few microscopy images.",
+        "score": 5
+      }
+    },
+    {
+      "id": "q20",
+      "type": "proposes",
+      "question": "How did using only very small filters while pushing convolutional networks to roughly twenty weight layers affect large-scale image classification?",
+      "expected_ids": [
+        "1409.1556"
+      ],
+      "retrieved_ids": [
+        "1409.1556",
+        "2010.11929",
+        "1506.02640",
+        "1512.03385",
+        "1505.04597",
+        "1506.01497",
+        "2103.00020",
+        "1703.06870",
+        "2106.09685",
+        "2005.14165"
+      ],
+      "recall_at_3": 1.0,
+      "reciprocal_rank": 1.0,
+      "answer": "Based on the context provided, using an architecture with very small (3x3) convolution filters while pushing the network depth to 16-19 weight layers resulted in a **significant improvement** in accuracy compared to prior-art configurations for large-scale image recognition.\n\nThis approach formed the basis of the team's ImageNet Challenge 2014 submission, where they secured first place in the localisation track and second place in the classification track. Additionally, the text notes that these representations generalized well to other datasets, achieving state-of-the-art results.",
+      "faithfulness": {
+        "reason": "All statements in the answer directly match information given in the context, with each claim about the 3×3 filter depth, ImageNet Challenge results, and generalisation to other datasets being explicitly supported.",
+        "score": 5
+      },
+      "relevance": {
+        "reason": "The answer directly explains that using only very small filters and increasing depth to about twenty layers led to a significant accuracy improvement on large-scale image classification, matching the question's focus.",
+        "score": 5
+      }
+    },
+    {
+      "id": "q21",
+      "type": "method",
+      "question": "How is a generator trained by trying to fool a second network that separates real data from fakes, and what is the theoretical equilibrium?",
+      "expected_ids": [
+        "1406.2661"
+      ],
+      "retrieved_ids": [
+        "1406.2661",
+        "1502.05477",
+        "2006.11239",
+        "1509.06461",
+        "1707.06347",
+        "1712.01815",
+        "1511.05952",
+        "1312.5602",
+        "1509.02971",
+        "1505.04597"
+      ],
+      "recall_at_3": 1.0,
+      "reciprocal_rank": 1.0,
+      "answer": "Based on the provided context, the generator is trained through an **adversarial process** where it simultaneously trains with a discriminative model. Specifically, the training procedure for the generator (G) is to **maximize the probability of the discriminator (D) making a mistake**. The discriminator (D) estimates the probability that a sample came from the training data rather than from the generator. This setup corresponds to a **minimax two-player game**.\n\nRegarding the theoretical equilibrium, in the space of arbitrary functions G and D, a unique solution exists where:\n1.  The generator (G) **recovers the training data distribution**.\n2.  The discriminator (D) is equal to **1/2 everywhere**.",
+      "faithfulness": {
+        "reason": "All statements in the answer directly match the descriptions given in the context about the adversarial training setup and the theoretical equilibrium solution.",
+        "score": 5
+      },
+      "relevance": {
+        "reason": "The answer explains that the generator is trained adversarially to fool a discriminator and states the theoretical equilibrium where the generator matches the data distribution and the discriminator outputs 1/2.",
+        "score": 5
+      }
+    },
+    {
+      "id": "q22",
+      "type": "method",
+      "question": "How can an image model be trained by matching pictures to captions scraped from the web, and then recognize new categories without labeled examples?",
+      "expected_ids": [
+        "2103.00020"
+      ],
+      "retrieved_ids": [
+        "2103.00020",
+        "2010.11929",
+        "1506.02640",
+        "1512.03385",
+        "1703.06870",
+        "1409.1556",
+        "2005.14165",
+        "1810.04805",
+        "1910.10683",
+        "2203.02155"
+      ],
+      "recall_at_3": 1.0,
+      "reciprocal_rank": 1.0,
+      "answer": "Based on the provided context, an image model can be trained and achieve zero-shot recognition of new categories through the following process:\n\n1.  **Pre-training via Caption Matching:** The model is trained using a simple pre-training task that involves **predicting which caption goes with which image**. This is done on a massive dataset of **400 million (image, text) pairs** collected from the internet. This approach leverages raw text as a broader source of supervision compared to fixed, predetermined object categories.\n2.  **Learning Visual Representations:** Through this process, the model learns state-of-the-art image representations from scratch.\n3.  **Zero-Shot Transfer:** After pre-training, **natural language is used to reference learned visual concepts or describe new ones**. This allows the model to transfer to downstream tasks without any dataset-specific training. Consequently, it can recognize new categories (zero-shot) by matching the image to a text description of that category, rather than relying on labeled examples for that specific class.\n\nThis method enables the model to be competitive with fully supervised baselines (e.g., matching ResNet-50 accuracy on ImageNet) without using any of the training examples for those specific tasks.",
+      "faithfulness": {
+        "reason": "All statements in the answer are directly supported by the context, which describes caption‑matching pre‑training on 400 M image‑text pairs, learning state‑of‑the‑art representations, and using natural language for zero‑shot transfer, including matching ResNet‑50 ImageNet accuracy.",
+        "score": 5
+      },
+      "relevance": {
+        "reason": "The answer explains the training method of matching images to web captions and how the model can perform zero‑shot recognition of new categories without labeled examples, directly addressing the question.",
+        "score": 5
+      }
+    },
+    {
+      "id": "q23",
+      "type": "method",
+      "question": "How was the step that suggests candidate object locations made almost free by reusing the detector's own feature maps?",
+      "expected_ids": [
+        "1506.01497"
+      ],
+      "retrieved_ids": [
+        "1506.02640",
+        "1703.06870",
+        "1409.1556",
+        "1506.01497",
+        "2103.00020",
+        "1505.04597",
+        "1512.03385",
+        "2010.11929",
+        "1406.2661",
+        "1706.03741"
+      ],
+      "recall_at_3": 0.0,
+      "reciprocal_rank": 0.25,
+      "answer": "Based on the provided context, the text does not contain information regarding a step that suggests candidate object locations being made \"almost free\" by reusing the detector's own feature maps.\n\nThe context describes three different models:\n1.  **YOLO**: Frames detection as a regression problem predicting bounding boxes and class probabilities directly from full images in one evaluation.\n2.  **Mask R-CNN**: Extends Faster R-CNN by adding a branch for predicting object masks in parallel with bounding box recognition.\n3.  **Deep ConvNet (ImageNet Challenge 2014)**: Investigates the effect of network depth on accuracy.\n\nNone of these descriptions mention the specific mechanism of reusing feature maps to make candidate location suggestion \"almost free.\" This specific detail is typically associated with the **Faster R-CNN** architecture (which uses a Region Proposal Network or RPN), but the provided text only mentions Faster R-CNN as the base for Mask R-CNN without detailing the RPN's feature map reuse mechanism.\n\nTherefore, the answer cannot be derived from the given context.",
+      "faithfulness": {
+        "reason": "The answer correctly notes that the context lacks any mention of reusing feature maps for almost‑free candidate locations and accurately summarizes the three models described. However, it adds an extra claim that this mechanism is “typically associated with Faster R-CNN (which uses an RPN)”, which is not stated in the provided context, making that detail unsupported.",
+        "score": 4
+      },
+      "relevance": {
+        "reason": "The answer does not explain how the step was made almost free; it merely states that the information is missing, which does not address the question.",
+        "score": 1
+      }
+    },
+    {
+      "id": "q24",
+      "type": "proposes",
+      "question": "What does adding a parallel branch that outputs a pixel-level mask for each detected object to a two-stage detector achieve?",
+      "expected_ids": [
+        "1703.06870"
+      ],
+      "retrieved_ids": [
+        "1703.06870",
+        "1506.02640",
+        "1506.01497",
+        "1505.04597",
+        "1409.1556",
+        "2010.11929",
+        "1512.03385",
+        "2103.00020",
+        "1706.03762",
+        "1502.05477"
+      ],
+      "recall_at_3": 1.0,
+      "reciprocal_rank": 1.0,
+      "answer": "Based on the context provided, adding a parallel branch that predicts an object mask (pixel-level mask) to a two-stage detector (specifically extending Faster R-CNN) achieves **object instance segmentation**.\n\nThis approach, known as **Mask R-CNN**, allows the system to:\n1.  **Efficiently detect objects** in an image.\n2.  **Simultaneously generate a high-quality segmentation mask** for each instance.\n3.  Achieve **top results** in instance segmentation, bounding-box object detection, and person keypoint detection on the COCO suite of challenges.\n4.  Generalize to other tasks, such as estimating human poses, within the same framework.",
+      "faithfulness": {
+        "reason": "All statements in the answer are directly supported by the context, which describes Mask R-CNN’s mask branch, its efficiency, high-quality masks, top COCO results, and generalization to pose estimation.",
+        "score": 5
+      },
+      "relevance": {
+        "reason": "The answer directly states that adding such a branch enables object instance segmentation (as in Mask R-CNN), which is exactly what the question asks.",
+        "score": 5
+      }
+    },
+    {
+      "id": "q25",
+      "type": "result",
+      "question": "What FID score on CIFAR10 did the image generator that learns to reverse a gradual noising process achieve?",
+      "expected_ids": [
+        "2006.11239"
+      ],
+      "retrieved_ids": [
+        "2006.11239",
+        "2010.11929",
+        "1506.02640",
+        "1505.04597",
+        "1406.2661",
+        "1512.03385",
+        "1409.1556",
+        "1502.05477",
+        "1706.03762",
+        "1712.01815"
+      ],
+      "recall_at_3": 1.0,
+      "reciprocal_rank": 1.0,
+      "answer": "Based on the context provided, the image generator that learns to reverse a gradual noising process (described as \"diffusion probabilistic models\") achieved a state-of-the-art **FID score of 3.17** on the unconditional CIFAR10 dataset.",
+      "faithfulness": {
+        "error": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kqxv1s1heerskdvhb57w1cdc` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 6726, Requested 1284. Please try again in 75ms. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+      },
+      "relevance": {
+        "reason": "The answer directly provides the requested FID score (3.17) for the image generator on CIFAR10, exactly addressing the question without irrelevant content.",
+        "score": 5
+      }
+    },
+    {
+      "id": "q26",
+      "type": "proposes",
+      "question": "Which was the first model to learn to play arcade games directly from screen pixels with value-based reinforcement learning?",
+      "expected_ids": [
+        "1312.5602"
+      ],
+      "retrieved_ids": [
+        "1312.5602",
+        "1509.06461",
+        "1511.05952",
+        "1509.02971",
+        "1502.05477",
+        "1712.01815",
+        "1602.01783",
+        "1707.06347",
+        "1706.03741",
+        "1801.01290"
+      ],
+      "recall_at_3": 1.0,
+      "reciprocal_rank": 1.0,
+      "answer": "Based on the context provided, the first model to successfully learn control policies directly from high-dimensional sensory input (specifically raw pixels) using reinforcement learning is a **convolutional neural network** trained with a variant of **Q-learning**.\n\nThe text explicitly states: \"We present the first deep learning model to successfully learn control policies directly from high-dimensional sensory input using reinforcement learning. The model is a convolutional neural network, trained with a variant of Q-learning, whose input is raw pixels...\"\n\nThis model is widely known in the field as **Deep Q-Networks (DQN)**, which is referenced in the subsequent paragraphs as the algorithm that combines Q-learning with a deep neural network and achieved human-level performance on Atari games.",
+      "faithfulness": {
+        "reason": "The answer correctly restates that the first model is a convolutional neural network trained with a variant of Q‑learning on raw pixels, which is directly supported by the context. However, the claim that this model is \"widely known ... as Deep Q‑Networks (DQN)\" is not explicitly stated in the provided text, making that detail unsupported.",
+        "score": 4
+      },
+      "relevance": {
+        "reason": "The answer identifies the Deep Q-Network (DQN), a convolutional neural network trained with Q-learning, as the first model to learn arcade games directly from screen pixels using value-based reinforcement learning, directly answering the question.",
+        "score": 5
+      }
+    },
+    {
+      "id": "q27",
+      "type": "method",
+      "question": "Which policy-gradient method reuses each batch of collected experience for several passes of gradient steps while being simpler to implement than trust-region approaches?",
+      "expected_ids": [
+        "1707.06347"
+      ],
+      "retrieved_ids": [
+        "1502.05477",
+        "1707.06347",
+        "1602.01783",
+        "1511.05952",
+        "1801.01290",
+        "1706.03741",
+        "1509.02971",
+        "1312.5602",
+        "2203.02155",
+        "1509.06461"
+      ],
+      "recall_at_3": 1.0,
+      "reciprocal_rank": 0.5,
+      "answer": "Based on the context provided, the method that reuses each batch of collected experience for several passes of gradient steps (described as enabling \"multiple epochs of minibatch updates\") while being simpler to implement than trust-region approaches is **Proximal Policy Optimization (PPO)**.\n\nThe text explicitly states that PPO \"have some of the benefits of trust region policy optimization (TRPO), but they are much simpler to implement\" and proposes a \"novel objective function that enables multiple epochs of minibatch updates,\" contrasting with standard methods that perform only one update per sample.",
+      "faithfulness": {
+        "reason": "The answer correctly identifies PPO as the method that reuses each batch for multiple minibatch epochs and notes it is simpler than TRPO, both of which are directly stated in the context.",
+        "score": 5
+      },
+      "relevance": {
+        "reason": "The answer correctly identifies Proximal Policy Optimization (PPO) as the method that reuses each batch for multiple gradient steps and is simpler than trust‑region approaches, directly answering the question.",
+        "score": 5
+      }
+    },
+    {
+      "id": "q28",
+      "type": "proposes",
+      "question": "Which policy optimization procedure comes with a theoretical guarantee that the policy never gets worse, and was tested on simulated robot locomotion gaits?",
+      "expected_ids": [
+        "1502.05477"
+      ],
+      "retrieved_ids": [
+        "1502.05477",
+        "1707.06347",
+        "1509.02971",
+        "1602.01783",
+        "1706.03741",
+        "1712.01815",
+        "1312.5602",
+        "1509.06461",
+        "1801.01290",
+        "1511.05952"
+      ],
+      "recall_at_3": 1.0,
+      "reciprocal_rank": 1.0,
+      "answer": "Based on the context provided, the procedure that comes with a theoretical guarantee that the policy never gets worse (described as \"guaranteed monotonic improvement\") and was tested on simulated robot locomotion gaits (specifically \"swimming, hopping, and walking gaits\") is **Trust Region Policy Optimization (TRPO)**.\n\nThe first paragraph explicitly states: \"We describe an iterative procedure for optimizing policies, with guaranteed monotonic improvement... we develop a practical algorithm, called Trust Region Policy Optimization (TRPO)... Our experiments demonstrate its robust performance on... learning simulated robotic swimming, hopping, and walking gaits.\"",
+      "faithfulness": {
+        "error": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kqxv1s1heerskdvhb57w1cdc` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 6693, Requested 1595. Please try again in 2.159999999s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+      },
+      "relevance": {
+        "reason": "The answer directly names Trust Region Policy Optimization as the procedure with a monotonic improvement guarantee and mentions its testing on simulated robot locomotion gaits, exactly matching the question.",
+        "score": 5
+      }
+    },
+    {
+      "id": "q29",
+      "type": "method",
+      "question": "Why do value estimates in deep Q-networks tend to be too optimistic on Atari, and how does separating action selection from action evaluation fix it?",
+      "expected_ids": [
+        "1509.06461"
+      ],
+      "retrieved_ids": [
+        "1509.06461",
+        "1312.5602",
+        "1511.05952",
+        "1509.02971",
+        "1706.03741",
+        "1801.01290",
+        "1602.01783",
+        "1707.06347",
+        "1502.05477",
+        "1712.01815"
+      ],
+      "recall_at_3": 1.0,
+      "reciprocal_rank": 1.0,
+      "answer": "Based on the provided context, here is the answer to your question:\n\n**Why value estimates tend to be too optimistic:**\nThe context states that the popular Q-learning algorithm, which is the foundation of Deep Q-Networks (DQN), is known to **overestimate action values** under certain conditions. The paper confirms that DQN specifically suffers from \"substantial overestimations\" in some Atari 2600 games. While the text does not explicitly detail the mathematical mechanism of *why* the overestimation occurs (e.g., the max operator bias), it establishes that this overestimation is a known property of the Q-learning algorithm used within DQN.\n\n**How separating action selection from action evaluation fixes it:**\nThe context explains that the fix involves generalizing the idea behind **Double Q-learning** to work with large-scale function approximation (like deep neural networks). Double Q-learning works by **separating the process of selecting the best action from the process of evaluating that action's value**. \n\nSpecifically:\n1.  **Standard Q-learning/DQN** uses the same network to both select the action with the highest estimated value and to evaluate that value, which leads to overestimation because the same approximation errors can align to produce an inflated max value.\n2.  **Double Q-learning (and its DQN adaptation)** uses one network to select the best action and a second, independent network to evaluate the value of that selected action. This separation prevents the same overestimation bias from affecting both steps, thereby **reducing the observed overestimations** and leading to better performance.\n\nIn summary, the optimism stems from the inherent overestimation bias of Q-learning, and it is mitigated by using the Double Q-learning approach, which decouples action selection from action evaluation to provide a more accurate value estimate.",
+      "faithfulness": {
+        "reason": "The answer correctly cites the context about Q-learning overestimation and DQN’s overestimation, and that Double Q-learning was generalized to reduce this bias and improve performance. However, it adds details about how Double Q-learning separates action selection and evaluation and uses two networks, which are not stated in the provided context, making those claims unsupported.",
+        "score": 3
+      },
+      "relevance": {
+        "reason": "The answer directly explains why DQN value estimates are overly optimistic (overestimation bias of the max operator) and describes how separating action selection from evaluation via Double Q-learning mitigates this bias.",
+        "score": 5
+      }
+    },
+    {
+      "id": "q30",
+      "type": "method",
+      "question": "What if, instead of sampling stored transitions uniformly, an agent replayed the more surprising or important ones more often?",
+      "expected_ids": [
+        "1511.05952"
+      ],
+      "retrieved_ids": [
+        "1511.05952",
+        "1707.06347",
+        "1706.03741",
+        "1406.2661",
+        "2203.02155",
+        "1502.05477",
+        "1712.01815",
+        "2005.11401",
+        "1509.06461",
+        "2005.14165"
+      ],
+      "recall_at_3": 1.0,
+      "reciprocal_rank": 1.0,
+      "answer": "Based on the context provided, if an agent replayed more surprising or important transitions more often (a strategy referred to as **prioritized experience replay**), the agent would **learn more efficiently**.\n\nSpecifically, the text notes that this approach allows the agent to replay important transitions more frequently, which leads to improved performance. In the case of Deep Q-Networks (DQN), using prioritized experience replay achieved a **new state-of-the-art**, outperforming the standard uniform replay method on **41 out of 49 Atari games**.",
+      "faithfulness": {
+        "reason": "All statements in the answer are directly supported by the context: it describes prioritized experience replay improving learning efficiency, replaying important transitions more often, and achieving state‑of‑the‑art results on 41 of 49 Atari games.",
+        "score": 5
+      },
+      "relevance": {
+        "reason": "The answer directly explains that replaying more surprising or important transitions (prioritized experience replay) would make learning more efficient and improve performance, which addresses the question.",
+        "score": 5
+      }
+    },
+    {
+      "id": "q31",
+      "type": "method",
+      "question": "Which algorithm, learning from replayed past data with separate policy and value networks, tries to maximize reward while keeping its action choices as unpredictable as possible, and how consistent is it across random seeds?",
+      "expected_ids": [
+        "1801.01290"
+      ],
+      "retrieved_ids": [
+        "1707.06347",
+        "1511.05952",
+        "1312.5602",
+        "1502.05477",
+        "1801.01290",
+        "1509.02971",
+        "1706.03741",
+        "1509.06461",
+        "1602.01783",
+        "1712.01815"
+      ],
+      "recall_at_3": 0.0,
+      "reciprocal_rank": 0.2,
+      "answer": "Based on the provided context, **none of the algorithms described** fit the specific description in the question.\n\nHere is the breakdown of why the context does not support the premise of the question:\n\n1.  **PPO (Proximal Policy Optimization):** The text describes PPO as a policy gradient method that optimizes a surrogate objective function. It does not mention using separate policy and value networks (though PPO often uses them in practice, the text does not state this), nor does it mention maximizing entropy (keeping action choices unpredictable) or analyzing consistency across random seeds.\n2.  **Prioritized Experience Replay (PER) with DQN:** The text describes this as a modification to Deep Q-Networks (DQN). DQN is a value-based method (estimating a value function), not an actor-critic method with separate policy and value networks. The text focuses on prioritizing replay, not entropy maximization or seed consistency.\n3.  **Deep RL from Pixels (Mnih et al.):** The text describes a convolutional neural network trained with a variant of Q-learning. Like DQN, this is a value-based method, not one with separate policy and value networks. The text does not mention entropy maximization or seed consistency.\n\n**Conclusion:** The context provided discusses PPO, Prioritized Experience Replay (with DQN), and a deep Q-learning model from pixels. None of these are described as having \"separate policy and value networks\" (actor-critic architecture) that \"tries to maximize reward while keeping its action choices as unpredictable as possible\" (entropy regularization), nor does the text provide data on \"consistency across random seeds.\" Therefore, the question cannot be answered based *only* on the provided context.",
+      "faithfulness": {
+        "reason": "All statements in the answer accurately reflect the information given: the PPO description lacks mention of separate policy/value networks, entropy, or seed analysis; the PER/DQN and pixel-based Q-learning methods are value‑based and do not include the described actor‑critic or entropy features. Hence the answer’s claims are fully supported by the context.",
+        "score": 5
+      },
+      "relevance": {
+        "reason": "The answer does not identify the algorithm described nor discuss its consistency across random seeds, instead claiming none fit, which fails to address the question.",
+        "score": 1
+      }
+    },
+    {
+      "id": "q32",
+      "type": "result",
+      "question": "Can running many learning agents in parallel threads on one ordinary multi-core CPU beat GPU-trained Atari results in less time?",
+      "expected_ids": [
+        "1602.01783"
+      ],
+      "retrieved_ids": [
+        "1602.01783",
+        "1312.5602",
+        "1509.06461",
+        "1511.05952",
+        "1707.06347",
+        "1502.05477",
+        "1706.03741",
+        "1712.01815",
+        "1509.02971",
+        "1801.01290"
+      ],
+      "recall_at_3": 1.0,
+      "reciprocal_rank": 1.0,
+      "answer": "Based on the provided context, the answer is **yes**.\n\nThe first paragraph explicitly states that the best-performing method (an asynchronous variant of actor-critic) \"surpasses the current state-of-the-art on the Atari domain while training for half the time on a single multi-core CPU instead of a GPU.\" This confirms that running parallel actor-learners on a standard multi-core CPU can achieve better results than previous state-of-the-art methods (which typically utilized GPUs) in less time.",
+      "faithfulness": {
+        "reason": "The answer correctly cites the context that the asynchronous actor-critic method surpasses state-of-the-art on Atari while training on a multi‑core CPU in half the time, but it adds the unsupported claim that previous state‑of‑the‑art methods typically used GPUs, which is not stated in the context.",
+        "score": 4
+      },
+      "relevance": {
+        "reason": "The answer directly states that running many agents in parallel on a multi‑core CPU can outperform GPU‑trained Atari results in less time, matching the question’s focus.",
+        "score": 5
+      }
+    },
+    {
+      "id": "q33",
+      "type": "proposes",
+      "question": "How were the ideas behind deep Q-learning carried over to tasks with continuous actions such as dexterous manipulation and car driving?",
+      "expected_ids": [
+        "1509.02971"
+      ],
+      "retrieved_ids": [
+        "1509.02971",
+        "1312.5602",
+        "1509.06461",
+        "1602.01783",
+        "1801.01290",
+        "1706.03741",
+        "1511.05952",
+        "1502.05477",
+        "1707.06347",
+        "1406.2661"
+      ],
+      "recall_at_3": 1.0,
+      "reciprocal_rank": 1.0,
+      "answer": "Based on the context provided, the ideas behind Deep Q-Learning were carried over to continuous action domains by presenting an **actor-critic, model-free algorithm based on the deterministic policy gradient**. This specific algorithm allows the system to operate over continuous action spaces, enabling it to robustly solve tasks such as dexterous manipulation and car driving.",
+      "faithfulness": {
+        "reason": "All statements in the answer are directly supported by the first paragraph of the context, which describes adapting Deep Q-Learning ideas to continuous actions via an actor‑critic deterministic policy gradient algorithm that solves tasks like dexterous manipulation and car driving.",
+        "score": 5
+      },
+      "relevance": {
+        "reason": "The answer directly explains that the ideas were transferred by using an actor‑critic, model‑free deterministic policy gradient algorithm to handle continuous actions, which addresses the question.",
+        "score": 5
+      }
+    },
+    {
+      "id": "q34",
+      "type": "method",
+      "question": "How can an agent learn a complex behavior when a person only says which of two short clips they prefer instead of writing a reward function?",
+      "expected_ids": [
+        "1706.03741"
+      ],
+      "retrieved_ids": [
+        "1706.03741",
+        "1707.06347",
+        "1801.01290",
+        "1602.01783",
+        "1502.05477",
+        "1712.01815",
+        "2203.02155",
+        "1509.06461",
+        "1312.5602",
+        "1509.02971"
+      ],
+      "recall_at_3": 1.0,
+      "reciprocal_rank": 1.0,
+      "answer": "Based on the context provided, an agent can learn complex behaviors from human preferences between pairs of trajectory segments (short clips) through the following approach:\n\n1.  **Goal Definition via Preferences:** Instead of using a traditional reward function, the goals are defined by (non-expert) human preferences expressed as choices between pairs of trajectory segments.\n2.  **Low-Cost Feedback:** This method requires feedback on less than one percent of the agent's interactions with the environment, significantly reducing the cost of human oversight.\n3.  **Effective Training:** The approach allows the agent to effectively solve complex RL tasks (such as Atari games and simulated robot locomotion) without access to the reward function.\n4.  **Practical Efficiency:** It is flexible enough to train complex novel behaviors with approximately one hour of human time, making it practically applicable to state-of-the-art RL systems.\n\nIn essence, the agent learns by optimizing its policy based on which of two short video clips a human prefers, rather than relying on a manually designed mathematical reward function.",
+      "faithfulness": {
+        "reason": "All statements in the answer are directly supported by the provided context, which describes using human preferences instead of reward functions, low feedback cost (<1%), successful solving of Atari and locomotion tasks, and training novel behaviors in about an hour.",
+        "score": 5
+      },
+      "relevance": {
+        "reason": "The answer explains that the agent learns by using human preferences between short clips as a proxy reward, describing the preference‑based learning process that replaces a hand‑written reward function.",
+        "score": 5
+      }
+    },
+    {
+      "id": "q35",
+      "type": "result",
+      "question": "Which system reached superhuman play in chess and shogi within a day, starting from random moves and knowing only the rules?",
+      "expected_ids": [
+        "1712.01815"
+      ],
+      "retrieved_ids": [
+        "1712.01815",
+        "1509.06461",
+        "1502.05477",
+        "1706.03741",
+        "1511.05952",
+        "1707.06347",
+        "1312.5602",
+        "1509.02971",
+        "1801.01290",
+        "1406.2661"
+      ],
+      "recall_at_3": 1.0,
+      "reciprocal_rank": 1.0,
+      "answer": "Based on the context provided, the system that reached superhuman play in chess and shogi within a day (specifically within 24 hours), starting from random play and knowing only the game rules, is **AlphaZero**.\n\nThe text states: \"Starting from random play, and given no domain knowledge except the game rules, AlphaZero achieved within 24 hours a superhuman level of play in the games of chess and shogi (Japanese chess) as well as Go...\"",
+      "faithfulness": {
+        "reason": "The answer correctly identifies AlphaZero as the system described in the context and accurately reflects the claim that it reached superhuman play in chess and shogi within 24 hours starting from random play with only the rules known.",
+        "score": 5
+      },
+      "relevance": {
+        "reason": "The answer correctly identifies AlphaZero as the system that achieved superhuman play in chess and shogi within a day, directly responding to the question.",
+        "score": 5
+      }
+    },
+    {
+      "id": "q36",
+      "type": "multi",
+      "question": "Which papers use an architecture built entirely on attention, one for translating text and one for classifying images?",
+      "expected_ids": [
+        "1706.03762",
+        "2010.11929"
+      ],
+      "retrieved_ids": [
+        "2010.11929",
+        "1910.10683",
+        "1706.03762",
+        "1506.02640",
+        "2005.14165",
+        "1810.04805",
+        "2103.00020",
+        "1409.0473",
+        "1301.3781",
+        "1512.03385"
+      ],
+      "recall_at_3": 1.0,
+      "reciprocal_rank": 1.0,
+      "answer": "Based on the context provided, the two papers are:\n\n1.  **The paper proposing the Transformer architecture** (often referred to as \"Attention Is All You Need\"): This paper proposes a new simple network architecture based **solely on attention mechanisms**, dispensing with recurrence and convolutions entirely. It is applied to **machine translation** tasks (specifically WMT 2014 English-to-German and English-to-French).\n2.  **The paper introducing Vision Transformer (ViT)**: This paper shows that a **pure transformer** applied directly to sequences of image patches can perform very well on **image classification** tasks, demonstrating that reliance on CNNs is not necessary.",
+      "faithfulness": {
+        "reason": "All statements in the answer accurately reflect the information given: the Transformer paper is described as using only attention and applied to WMT 2014 translation tasks, and the Vision Transformer paper is described as using a pure transformer on image patches for classification, showing CNNs are not required.",
+        "score": 5
+      },
+      "relevance": {
+        "reason": "The answer correctly identifies the two papers—‘Attention Is All You Need’ for translation and ‘Vision Transformer’ for image classification—directly addressing the request.",
+        "score": 5
+      }
+    },
+    {
+      "id": "q37",
+      "type": "multi",
+      "question": "Which papers describe a two-stage detector with a learned proposal network, and its extension that also predicts per-object masks?",
+      "expected_ids": [
+        "1506.01497",
+        "1703.06870"
+      ],
+      "retrieved_ids": [
+        "1506.02640",
+        "1506.01497",
+        "1703.06870",
+        "1512.03385",
+        "1409.1556",
+        "1505.04597",
+        "2010.11929",
+        "2103.00020",
+        "1810.04805",
+        "1406.2661"
+      ],
+      "recall_at_3": 1.0,
+      "reciprocal_rank": 0.5,
+      "answer": "Based on the provided context, the papers describing these systems are:\n\n1.  **The paper introducing the Region Proposal Network (RPN) and Faster R-CNN**: This text describes a \"two-stage detector\" (implied by the use of region proposals followed by detection with Fast R-CNN) that uses a \"learned proposal network\" (the RPN). It explicitly states that the RPN \"simultaneously predicts object bounds and objectness scores\" and is merged with Fast R-CNN into a single network.\n2.  **The paper introducing Mask R-CNN**: This text describes the extension that \"also predicts per-object masks.\" It states that Mask R-CNN \"extends Faster R-CNN by adding a branch for predicting an object mask in parallel with the existing branch for bounding box recognition.\"\n\nTherefore, the papers are the one describing **Faster R-CNN (with RPN)** and the one describing **Mask R-CNN**.",
+      "faithfulness": {
+        "reason": "All statements in the answer accurately reflect the descriptions given in the context about the RPN/Faster R-CNN system and the Mask R-CNN system.",
+        "score": 5
+      },
+      "relevance": {
+        "reason": "The answer correctly identifies the two papers—Faster R-CNN (introducing the learned proposal network) and Mask R-CNN (the extension that adds per‑object masks)—which directly answers the question.",
+        "score": 5
+      }
+    },
+    {
+      "id": "q38",
+      "type": "multi",
+      "question": "Which papers first learned Atari from pixels with a Q-network and then corrected that network's tendency to overestimate values?",
+      "expected_ids": [
+        "1312.5602",
+        "1509.06461"
+      ],
+      "retrieved_ids": [
+        "1509.06461",
+        "1312.5602",
+        "1511.05952",
+        "1602.01783",
+        "1502.05477",
+        "1509.02971",
+        "1712.01815",
+        "1707.06347",
+        "1706.03741",
+        "1801.01290"
+      ],
+      "recall_at_3": 1.0,
+      "reciprocal_rank": 1.0,
+      "answer": "Based on the context provided, the papers are:\n\n1.  **The paper that first learned Atari from pixels with a Q-network:** This is the second paragraph, which states, \"We present the first deep learning model to successfully learn control policies directly from high-dimensional sensory input using reinforcement learning... The model is a convolutional neural network, trained with a variant of Q-learning, whose input is raw pixels...\" (This refers to the original **DQN** paper).\n2.  **The paper that corrected the network's tendency to overestimate values:** This is the first paragraph, which states, \"In this paper, we answer all these questions affirmatively... We propose a specific adaptation to the DQN algorithm and show that the resulting algorithm not only reduces the observed overestimations... but that this also leads to much better performance...\" (This refers to the **Double DQN** paper).\n\nTherefore, the papers are the **original DQN paper** (which first learned from pixels) and the **Double DQN paper** (which corrected the overestimation).",
+      "faithfulness": {
+        "reason": "Both statements in the answer are directly supported by the provided context: the second paragraph describes the original DQN paper that first learned Atari from pixels, and the first paragraph describes the Double DQN paper that addresses overestimation.",
+        "score": 5
+      },
+      "relevance": {
+        "error": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kqxv1s1heerskdvhb57w1cdc` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 7097, Requested 912. Please try again in 67.499999ms. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+      }
+    },
+    {
+      "id": "q39",
+      "type": "multi",
+      "question": "Which papers train models from human comparisons between outputs rather than a hand-written objective, one for control agents and one for a language model?",
+      "expected_ids": [
+        "1706.03741",
+        "2203.02155"
+      ],
+      "retrieved_ids": [
+        "2203.02155",
+        "1810.04805",
+        "2005.14165",
+        "1706.03741",
+        "2005.11401",
+        "1910.10683",
+        "1706.03762",
+        "1707.06347",
+        "1301.3781",
+        "1712.01815"
+      ],
+      "recall_at_3": 0.5,
+      "reciprocal_rank": 1.0,
+      "answer": "Based on the provided context, the paper that trains a language model using human comparisons (rankings) between outputs is the one describing **InstructGPT**.\n\nThe text states: \"We then collect a dataset of **rankings of model outputs**, which we use to further fine-tune this supervised model using **reinforcement learning from human feedback**. We call the resulting models **InstructGPT**.\"\n\nThe other two papers mentioned do not fit the description:\n*   The **BERT** paper describes pre-training on unlabeled text and fine-tuning with task-specific datasets, not human comparisons of outputs.\n*   The **GPT-3** paper describes few-shot learning via text interaction without gradient updates or fine-tuning based on human feedback rankings.\n\nTherefore, the paper is the one introducing **InstructGPT**.",
+      "faithfulness": {
+        "reason": "All statements in the answer are directly supported by the context, with each claim matching information provided about InstructGPT, BERT, and GPT-3.",
+        "score": 5
+      },
+      "relevance": {
+        "reason": "The answer only identifies a language‑model paper (InstructGPT) and does not provide the required control‑agent paper, so it only partially addresses the question.",
+        "score": 3
+      }
+    },
+    {
+      "id": "q40",
+      "type": "multi",
+      "question": "Which papers limit how far each policy update may move, one with a hard constraint and one with a simpler first-order approximation?",
+      "expected_ids": [
+        "1502.05477",
+        "1707.06347"
+      ],
+      "retrieved_ids": [
+        "1502.05477",
+        "1707.06347",
+        "1509.02971",
+        "1801.01290",
+        "1509.06461",
+        "1602.01783",
+        "1312.5602",
+        "1706.03741",
+        "1712.01815",
+        "1511.05952"
+      ],
+      "recall_at_3": 1.0,
+      "reciprocal_rank": 1.0,
+      "answer": "Based on the context provided, the two papers are:\n\n1.  **Trust Region Policy Optimization (TRPO)**: This paper describes an iterative procedure with \"guaranteed monotonic improvement\" and is similar to natural policy gradient methods. In the context of policy optimization, TRPO is known for using a **hard constraint** (specifically, a trust region constraint on the Kullback-Leibler divergence) to limit how far the policy update can move from the previous policy.\n2.  **Proximal Policy Optimization (PPO)**: This paper proposes a method that has \"some of the benefits of trust region policy optimization (TRPO), but they are much simpler to implement.\" PPO is widely known for using a **simpler first-order approximation** (clipping the probability ratio) to achieve similar stability and monotonic improvement without the complex second-order optimization required by TRPO.\n\nTherefore, the paper with the hard constraint is **TRPO**, and the paper with the simpler first-order approximation is **PPO**.",
+      "faithfulness": {
+        "reason": "The answer correctly identifies TRPO and PPO and cites several statements that are directly supported by the context, such as TRPO’s guaranteed monotonic improvement and similarity to natural policy gradients, and PPO’s benefits and simplicity relative to TRPO. However, it adds details not present in the context—specifically that TRPO uses a hard KL‑divergence constraint and that PPO uses a clipping first‑order approximation—so not every claim is supported.",
+        "score": 3
+      },
+      "relevance": {
+        "reason": "The answer correctly identifies the two papers—TRPO for the hard constraint and PPO for the simpler first-order approximation—directly addressing the question.",
+        "score": 5
+      }
+    }
+  ],
+  "summarize": [
+    {
+      "arxiv_id": "2201.11903",
+      "title": "Chain-of-Thought Prompting Elicits Reasoning in Large Language Models",
+      "summary": "This research demonstrates that generating a chain of thought, or a series of intermediate reasoning steps, significantly enhances the complex reasoning capabilities of large language models. The study reveals that these reasoning abilities emerge naturally through a simple technique called chain of thought prompting, which utilizes a few exemplars to guide the model. Experimental results across various tasks show that this method yields striking performance gains, with a 540B-parameter model achieving state-of-the-art accuracy on the GSM8K math benchmark using only eight exemplars.",
+      "faithfulness": {
+        "reason": "All statements in the summary are directly reflected in the abstract, including the impact of chain‑of‑thought generation, the emergence of reasoning abilities via few exemplars, and the striking gains culminating in state‑of‑the‑art performance of a 540B‑parameter model on GSM8K.",
+        "score": 5
+      }
+    },
+    {
+      "arxiv_id": "2103.00020",
+      "title": "Learning Transferable Visual Models From Natural Language Supervision",
+      "summary": "This paper introduces a method for learning state-of-the-art image representations by pre-training on 400 million internet-sourced image-text pairs using the simple task of matching captions to images. By leveraging natural language to reference visual concepts, the model achieves zero-shot transfer to over 30 diverse computer vision tasks, often matching fully supervised baselines without requiring dataset-specific training. Notably, the approach matches the accuracy of the original ResNet-50 on ImageNet in a zero-shot setting, and the authors have released their code and pre-trained model weights publicly.",
+      "faithfulness": {
+        "error": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kqxv1s1heerskdvhb57w1cdc` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 6817, Requested 1413. Please try again in 1.725s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+      }
+    },
+    {
+      "arxiv_id": "1512.03385",
+      "title": "Deep Residual Learning for Image Recognition",
+      "summary": "This paper introduces a residual learning framework that reformulates network layers to learn residual functions, thereby addressing the difficulty of training deeper neural networks. Empirical results demonstrate that these residual networks are easier to optimize and achieve superior accuracy, winning first place in the ILSVRC 2015 classification task with a 3.57% error rate on the ImageNet dataset. Furthermore, the study highlights the critical importance of deep representations by showing significant performance gains in object detection and segmentation tasks, including a 28% relative improvement on the COCO dataset.",
+      "faithfulness": {
+        "reason": "All statements in the summary are directly reflected in the abstract, including the residual framework, easier optimization, 3.57% error and 1st place in ILSVRC 2015 classification, and the 28% COCO improvement with deep representations.",
+        "score": 5
+      }
+    },
+    {
+      "arxiv_id": "1506.01497",
+      "title": "Faster R-CNN: Towards Real-Time Object Detection with Region Proposal Networks",
+      "summary": "This paper introduces the Region Proposal Network (RPN), a fully convolutional network that shares features with the detection network to generate high-quality region proposals at nearly no additional computational cost. By merging the RPN with Fast R-CNN into a unified system, the approach significantly reduces the bottleneck of region proposal computation while maintaining state-of-the-art accuracy on major benchmarks like PASCAL VOC and MS COCO. The resulting Faster R-CNN model achieves a frame rate of 5fps on a GPU and served as the foundation for first-place winning entries in the ILSVRC and COCO 2015 competitions.",
+      "faithfulness": {
+        "reason": "All statements in the summary are directly reflected in the abstract, including the RPN’s design, its integration with Fast R-CNN, the 5 fps performance, state‑of‑the‑art accuracy on PASCAL VOC and MS COCO, and its role in first‑place competition entries.",
+        "score": 5
+      }
+    },
+    {
+      "arxiv_id": "1706.03762",
+      "title": "Attention Is All You Need",
+      "summary": "The paper introduces the Transformer, a novel network architecture that relies exclusively on attention mechanisms to replace the recurrence and convolutions found in traditional encoder-decoder models. Experimental results demonstrate that this approach yields superior translation quality, achieving new state-of-the-art BLEU scores on WMT 2014 English-to-German and English-to-French tasks while significantly reducing training time and costs. Furthermore, the study confirms the model's versatility by showing its successful application to English constituency parsing, indicating strong generalization capabilities beyond machine translation.",
+      "faithfulness": {
+        "reason": "All claims in the summary are directly supported by statements in the abstract, including the novel attention‑only architecture, superior BLEU scores with reduced training cost, and successful application to English constituency parsing.",
+        "score": 5
+      }
+    },
+    {
+      "arxiv_id": "2005.14165",
+      "title": "Language Models are Few-Shot Learners",
+      "summary": "This paper introduces GPT-3, a 175-billion parameter autoregressive language model, demonstrating that scaling up language models significantly enhances task-agnostic, few-shot performance without the need for gradient updates or fine-tuning. By relying solely on text-based instructions and demonstrations, GPT-3 achieves strong results across a wide range of NLP tasks, including translation, question-answering, and complex reasoning, often rivaling previous state-of-the-art fine-tuned approaches. The study also highlights remaining challenges in few-shot learning and methodological issues, while noting the model's ability to generate human-like news articles and discussing the broader societal implications of such capabilities.",
+      "faithfulness": {
+        "reason": "All statements in the summary are directly reflected in the abstract, including the model size, scaling benefits for few-shot learning without fine‑tuning, strong performance on translation, QA and reasoning tasks, identified challenges, and the ability to generate human‑like news with societal impact discussion.",
+        "score": 5
+      }
+    },
+    {
+      "arxiv_id": "1810.04805",
+      "title": "BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding",
+      "summary": "BERT is a new language representation model that pre-trains deep bidirectional representations from unlabeled text by jointly conditioning on both left and right context in all layers. This approach allows the pre-trained model to be fine-tuned with minimal architectural changes to achieve state-of-the-art performance on various natural language processing tasks. Empirically, BERT demonstrates significant improvements, setting new records on eleven NLP benchmarks, including a 7.7% absolute increase in the GLUE score and substantial gains in question answering accuracy.",
+      "faithfulness": {
+        "reason": "All claims in the summary are directly stated in the abstract, including the model description, fine‑tuning with minimal changes, and the reported 7.7% GLUE improvement and other QA gains.",
+        "score": 5
+      }
+    },
+    {
+      "arxiv_id": "1801.01290",
+      "title": "Soft Actor-Critic: Off-Policy Maximum Entropy Deep Reinforcement Learning with a Stochastic Actor",
+      "summary": "The paper addresses the high sample complexity and brittle convergence of existing model-free deep reinforcement learning algorithms by proposing Soft Actor-Critic, an off-policy actor-critic method grounded in the maximum entropy framework. This approach enables the agent to maximize expected reward while simultaneously maximizing entropy, effectively balancing task success with stochastic behavior. The proposed method achieves state-of-the-art performance on continuous control benchmarks and demonstrates superior stability compared to other off-policy algorithms across different random seeds.",
+      "faithfulness": {
+        "reason": "All claims in the summary are directly supported by statements in the abstract, with no extra or contradictory information.",
+        "score": 5
+      }
+    },
+    {
+      "arxiv_id": "1602.01783",
+      "title": "Asynchronous Methods for Deep Reinforcement Learning",
+      "summary": "The paper introduces a lightweight deep reinforcement learning framework that employs asynchronous gradient descent to optimize neural network controllers, demonstrating that parallel actor-learners stabilize the training process for four standard algorithms. The proposed asynchronous actor-critic method outperforms existing state-of-the-art approaches on the Atari domain while requiring only half the training time on a single multi-core CPU rather than a GPU. Additionally, the framework proves effective in solving diverse continuous motor control tasks and navigating random 3D mazes using visual inputs.",
+      "faithfulness": {
+        "reason": "All statements in the summary are directly supported by the abstract, with no extra or contradictory claims.",
+        "score": 5
+      }
+    },
+    {
+      "arxiv_id": "2006.11239",
+      "title": "Denoising Diffusion Probabilistic Models",
+      "summary": "This paper introduces high-quality image synthesis using diffusion probabilistic models, which are latent variable models inspired by nonequilibrium thermodynamics. The authors achieve state-of-the-art results by training on a weighted variational bound derived from a novel connection to denoising score matching, yielding an Inception score of 9.46 and an FID score of 3.17 on the CIFAR10 dataset. Additionally, the models support a progressive lossy decompression scheme and produce sample quality comparable to ProgressiveGAN on 256x256 LSUN images.",
+      "faithfulness": {
+        "reason": "All statements in the summary are directly reflected in the abstract, with no extra or missing details.",
+        "score": 5
+      }
+    },
+    {
+      "arxiv_id": "1910.10683",
+      "title": "Exploring the Limits of Transfer Learning with a Unified Text-to-Text Transformer",
+      "summary": "This paper introduces a unified framework that reformulates all text-based language problems into a text-to-text format to systematically explore the landscape of transfer learning in NLP. Through a comprehensive study comparing various pre-training objectives, architectures, and datasets, the authors achieve state-of-the-art results across numerous benchmarks by leveraging scale and their new \"Colossal Clean Crawled Corpus.\" To support future research, the authors have released their dataset, pre-trained models, and code.",
+      "faithfulness": {
+        "reason": "All claims in the summary are directly reflected in the abstract; each statement about the unified text-to-text framework, systematic comparison, state-of-the-art results using scale and the new corpus, and release of data, models, and code is supported.",
+        "score": 5
+      }
+    },
+    {
+      "arxiv_id": "1409.1556",
+      "title": "Very Deep Convolutional Networks for Large-Scale Image Recognition",
+      "summary": "This study investigates how increasing the depth of convolutional networks, specifically using small 3x3 filters, impacts accuracy in large-scale image recognition. The authors demonstrate that deepening the network to 16-19 layers significantly improves performance, a finding that led their team to secure first and second places in the 2014 ImageNet Challenge. Additionally, the paper highlights the strong generalization of these models to other datasets and makes the top-performing architectures publicly available for further research.",
+      "faithfulness": {
+        "reason": "The summary accurately reflects all points made in the abstract without adding or distorting any information.",
+        "score": 5
+      }
+    },
+    {
+      "arxiv_id": "1511.05952",
+      "title": "Prioritized Experience Replay",
+      "summary": "This paper introduces a framework for prioritized experience replay that allows online reinforcement learning agents to sample and reuse significant past transitions more frequently than less important ones. By integrating this prioritization strategy into Deep Q-Networks (DQN), the method enhances learning efficiency compared to traditional uniform sampling approaches. The resulting algorithm achieves a new state-of-the-art performance, outperforming standard DQN with uniform replay in 41 out of 49 Atari games.",
+      "faithfulness": {
+        "reason": "All three claims in the summary are directly reflected in the abstract: the introduction of a prioritization framework, its integration into DQN improving learning efficiency, and achieving state‑of‑the‑art results on 41 of 49 Atari games.",
+        "score": 5
+      }
+    },
+    {
+      "arxiv_id": "1707.06347",
+      "title": "Proximal Policy Optimization Algorithms",
+      "summary": "The paper introduces Proximal Policy Optimization (PPO), a new family of policy gradient methods that utilize a surrogate objective function to allow for multiple epochs of minibatch updates, unlike standard methods that perform only one update per data sample. PPO offers the benefits of Trust Region Policy Optimization (TRPO) while being significantly simpler to implement, more general, and empirically demonstrating better sample complexity. Experimental results on benchmark tasks such as robotic locomotion and Atari games show that PPO outperforms other online policy gradient methods by achieving a favorable balance between sample efficiency, simplicity, and computational speed.",
+      "faithfulness": {
+        "reason": "All statements in the summary are directly reflected in the abstract, including the surrogate objective enabling multiple minibatch epochs, the simplicity and generality compared to TRPO, the empirical better sample complexity, and the experimental results on robotic locomotion and Atari showing superior performance and a favorable trade‑off among sample efficiency, simplicity, and runtime.",
+        "score": 5
+      }
+    },
+    {
+      "arxiv_id": "1506.02640",
+      "title": "You Only Look Once: Unified, Real-Time Object Detection",
+      "summary": "YOLO introduces a novel object detection framework that treats the task as a regression problem, allowing a single neural network to predict bounding boxes and class probabilities directly from full images in one evaluation. This unified, end-to-end architecture achieves real-time performance, with the base model processing 45 frames per second and the smaller Fast YOLO variant reaching 155 frames per second while maintaining high accuracy. Additionally, YOLO demonstrates superior generalization capabilities, outperforming other detection methods when applied to non-natural images such as artwork.",
+      "faithfulness": {
+        "reason": "All statements in the summary are directly backed by the abstract, including the regression framing, single‑network prediction, real‑time fps numbers, high accuracy claim, and superior generalization to artwork datasets.",
+        "score": 5
+      }
+    },
+    {
+      "arxiv_id": "1509.06461",
+      "title": "Deep Reinforcement Learning with Double Q-learning",
+      "summary": "The paper demonstrates that the popular DQN algorithm suffers from significant action value overestimations in the Atari 2600 domain, confirming that these errors are common and detrimental to performance. To address this issue, the authors generalize the Double Q-learning concept to large-scale function approximation and propose a specific adaptation for the DQN algorithm. This modified approach successfully reduces overestimations and leads to substantially improved performance across several games.",
+      "faithfulness": {
+        "reason": "All statements in the summary are directly reflected in the abstract, which reports DQN’s overestimations, their common harmful effect, the generalization of Double Q‑learning, and the improved performance of the adapted algorithm.",
+        "score": 5
+      }
+    },
+    {
+      "arxiv_id": "1312.5602",
+      "title": "Playing Atari with Deep Reinforcement Learning",
+      "summary": "This paper introduces the first deep learning model capable of learning control policies directly from raw pixel inputs using reinforcement learning. The system employs a convolutional neural network trained with a variant of Q-learning to estimate future rewards without requiring architectural adjustments across different tasks. When tested on seven Atari 2600 games, the model outperformed all previous approaches on six of them and surpassed human expert performance on three.",
+      "faithfulness": {
+        "reason": "All statements in the summary are directly supported by the abstract, including the novelty claim, the CNN with Q‑learning, the lack of architectural adjustments, and the performance results on seven Atari games.",
+        "score": 5
+      }
+    },
+    {
+      "arxiv_id": "1406.2661",
+      "title": "Generative Adversarial Networks",
+      "summary": "This paper introduces a novel framework for estimating generative models by simultaneously training a generator to capture data distributions and a discriminator to distinguish real samples from generated ones. The training process is formulated as a minimax two-player game where the generator aims to maximize the discriminator's error, allowing the entire system to be trained efficiently using backpropagation without the need for Markov chains or approximate inference. Experimental results demonstrate the framework's effectiveness through both qualitative and quantitative evaluations of the generated samples.",
+      "faithfulness": {
+        "reason": "All statements in the summary—simultaneous training of generator and discriminator, formulation as a minimax game, generator maximizing discriminator error, training via backpropagation without Markov chains or approximate inference, and qualitative/quantitative experimental validation—are directly supported by the abstract.",
+        "score": 5
+      }
+    },
+    {
+      "arxiv_id": "2005.11401",
+      "title": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks",
+      "summary": "This paper addresses the limitations of large pre-trained language models in accessing and manipulating factual knowledge by introducing a general-purpose fine-tuning recipe for Retrieval-Augmented Generation (RAG). The proposed RAG models combine a pre-trained seq2seq parametric memory with a non-parametric dense vector index of Wikipedia, accessed via a neural retriever, to enhance performance on knowledge-intensive tasks. Experimental results demonstrate that these models achieve state-of-the-art performance on open-domain QA tasks and generate more specific, diverse, and factual language compared to parametric-only baselines.",
+      "faithfulness": {
+        "reason": "All statements in the summary are directly reflected in the abstract, including the focus on addressing knowledge access limits, the RAG architecture details, state‑of‑the‑art QA results, and improved generation quality.",
+        "score": 5
+      }
+    },
+    {
+      "arxiv_id": "1509.02971",
+      "title": "Continuous control with deep reinforcement learning",
+      "summary": "This paper introduces an actor-critic, model-free algorithm based on the deterministic policy gradient that extends Deep Q-Learning principles to continuous action spaces. The proposed method robustly solves over 20 simulated physics tasks, such as dexterous manipulation and legged locomotion, using a consistent learning algorithm and network architecture. Furthermore, the algorithm achieves performance competitive with planning methods that have full access to domain dynamics and can learn policies directly from raw pixel inputs.",
+      "faithfulness": {
+        "reason": "All statements in the summary are directly reflected in the abstract, with no extra or contradictory details.",
+        "score": 5
+      }
+    },
+    {
+      "arxiv_id": "1703.06870",
+      "title": "Mask R-CNN",
+      "summary": "Mask R-CNN is a flexible framework for object instance segmentation that extends Faster R-CNN by adding a parallel branch to predict high-quality segmentation masks alongside bounding box recognition. The method is efficient, adding only a small computational overhead to the base model, and is easily generalizable to other tasks such as human pose estimation. It achieved top results across all three tracks of the COCO challenges, outperforming previous single-model entries and establishing a strong baseline for future research in instance-level recognition.",
+      "faithfulness": {
+        "reason": "All statements in the summary are directly reflected in the abstract, including the extension of Faster R-CNN, the small overhead, generalizability to pose estimation, and top COCO results surpassing prior single‑model entries.",
+        "score": 5
+      }
+    },
+    {
+      "arxiv_id": "1706.03741",
+      "title": "Deep reinforcement learning from human preferences",
+      "summary": "This research explores using human preferences between trajectory segments to define complex goals for reinforcement learning systems, enabling them to solve tasks like Atari games and robot locomotion without access to the underlying reward function. By requiring human feedback on less than one percent of agent interactions, the approach significantly reduces the cost of oversight, making it practical for state-of-the-art RL systems. Furthermore, the method demonstrates flexibility by successfully training complex novel behaviors with only about an hour of human time, surpassing the complexity of previous tasks learned from human feedback.",
+      "faithfulness": {
+        "reason": "The summary accurately reflects all points made in the abstract, including using human preferences, solving Atari and robot tasks without a reward function, using <1% feedback, practical applicability to state‑of‑the‑art RL, and training novel behaviors in about an hour, which the abstract confirms.",
+        "score": 5
+      }
+    },
+    {
+      "arxiv_id": "1505.04597",
+      "title": "U-Net: Convolutional Networks for Biomedical Image Segmentation",
+      "summary": "This paper introduces U-Net, a convolutional network architecture featuring a contracting path for context capture and a symmetric expanding path for precise localization, designed to maximize the efficiency of limited annotated training samples through strong data augmentation. The model demonstrates superior performance by outperforming previous state-of-the-art methods in neuronal structure segmentation and winning the ISBI cell tracking challenge 2015, all while maintaining high speed with sub-second inference times on a GPU. The authors have made the full Caffe-based implementation and trained networks publicly available to facilitate further research and application.",
+      "faithfulness": {
+        "reason": "All statements in the summary are directly supported by the abstract, including the architecture description, data‑augmentation strategy, superior performance on neuronal segmentation and the ISBI cell‑tracking challenge, fast inference, and public release of the Caffe implementation.",
+        "score": 5
+      }
+    },
+    {
+      "arxiv_id": "1301.3781",
+      "title": "Efficient Estimation of Word Representations in Vector Space",
+      "summary": "The authors introduce two new model architectures designed to generate continuous vector representations of words from massive datasets. These models demonstrate significant improvements in accuracy for word similarity tasks while requiring substantially lower computational costs, capable of processing 1.6 billion words in under a day. Additionally, the resulting vectors achieve state-of-the-art performance in measuring both syntactic and semantic word similarities.",
+      "faithfulness": {
+        "reason": "All statements in the summary are directly reflected in the abstract, including the two new architectures, the large accuracy gains with lower cost (under a day for 1.6 billion words), and the state‑of‑the‑art syntactic and semantic similarity performance.",
+        "score": 5
+      }
+    },
+    {
+      "arxiv_id": "2203.02155",
+      "title": "Training language models to follow instructions with human feedback",
+      "summary": "This paper introduces InstructGPT, a method for aligning large language models with user intent by fine-tuning GPT-3 using supervised learning on human demonstrations and reinforcement learning from human feedback. The study demonstrates that the resulting 1.3B parameter InstructGPT model is preferred by human evaluators over the much larger 175B GPT-3 model, while also improving truthfulness and reducing toxic outputs. These findings suggest that fine-tuning with human feedback is a promising approach for making language models more helpful and aligned with human preferences.",
+      "faithfulness": {
+        "error": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kqxv1s1heerskdvhb57w1cdc` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 6754, Requested 1407. Please try again in 1.2075s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+      }
+    },
+    {
+      "arxiv_id": "2010.11929",
+      "title": "An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale",
+      "summary": "This paper demonstrates that a pure Transformer architecture, when applied directly to sequences of image patches, can effectively perform image classification without relying on convolutional neural networks. The proposed Vision Transformer (ViT) achieves state-of-the-art results on various benchmarks, such as ImageNet and CIFAR-100, when pre-trained on large datasets and transferred to smaller tasks. Furthermore, ViT offers these high-performance outcomes while requiring significantly fewer computational resources for training compared to existing convolutional networks.",
+      "faithfulness": {
+        "reason": "All statements in the summary—pure transformer without CNNs, state‑of‑the‑art performance on ImageNet and CIFAR‑100 after large‑scale pre‑training and transfer, and lower training compute—are directly supported by the abstract.",
+        "score": 5
+      }
+    },
+    {
+      "arxiv_id": "2106.09685",
+      "title": "LoRA: Low-Rank Adaptation of Large Language Models",
+      "summary": "The paper introduces Low-Rank Adaptation (LoRA), a method that freezes pre-trained model weights and injects trainable rank decomposition matrices to significantly reduce the number of parameters required for fine-tuning large language models. LoRA achieves a 10,000-fold reduction in trainable parameters and a 3-fold decrease in GPU memory usage compared to full fine-tuning of GPT-3 175B, while maintaining or improving model quality across various architectures. Additionally, the approach offers higher training throughput and no additional inference latency, with the authors releasing a PyTorch package and model checkpoints to facilitate its adoption.",
+      "faithfulness": {
+        "reason": "All statements in the summary are directly reflected in the abstract, including the method description, 10,000‑fold parameter reduction, 3‑fold GPU memory drop, comparable or better quality across models, higher throughput, no extra inference latency, and the release of a PyTorch package and checkpoints.",
+        "score": 5
+      }
+    },
+    {
+      "arxiv_id": "1409.0473",
+      "title": "Neural Machine Translation by Jointly Learning to Align and Translate",
+      "summary": "This paper identifies the fixed-length vector in standard encoder-decoder architectures as a bottleneck for neural machine translation performance. To address this, the authors propose a new approach that allows the model to automatically perform soft-searches for relevant source sentence parts when predicting target words, rather than relying on explicit hard segmentation. This method achieves translation quality comparable to state-of-the-art phrase-based systems for English-to-French translation, with the learned alignments aligning well with human intuition.",
+      "faithfulness": {
+        "reason": "All statements in the summary are directly supported by the abstract, which mentions the fixed-length vector bottleneck, the soft-search approach, comparable performance to phrase-based systems on English‑French, and alignments that match intuition.",
+        "score": 5
+      }
+    },
+    {
+      "arxiv_id": "1502.05477",
+      "title": "Trust Region Policy Optimization",
+      "summary": "The paper introduces Trust Region Policy Optimization (TRPO), a practical algorithm derived from an iterative procedure that guarantees monotonic improvement in policy optimization. TRPO is particularly effective for optimizing large nonlinear policies, such as neural networks, and shares similarities with natural policy gradient methods. Experimental results demonstrate the algorithm's robust performance and minimal need for hyperparameter tuning across diverse tasks, including simulated robotics and Atari gaming.",
+      "faithfulness": {
+        "error": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kqxv1s1heerskdvhb57w1cdc` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 6815, Requested 1239. Please try again in 405ms. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+      }
+    },
+    {
+      "arxiv_id": "1712.01815",
+      "title": "Mastering Chess and Shogi by Self-Play with a General Reinforcement Learning Algorithm",
+      "summary": "This paper introduces the AlphaZero algorithm, which generalizes the tabula rasa reinforcement learning approach previously used in AlphaGo to achieve superhuman performance across multiple challenging domains. Unlike traditional chess programs that rely on handcrafted evaluation functions and domain-specific adaptations, AlphaZero learns entirely from self-play using only the game rules as input. Within 24 hours of training, the algorithm reached superhuman levels in chess, shogi, and Go, successfully defeating world-champion programs in each game.",
+      "faithfulness": {
+        "reason": "All statements in the summary are directly reflected in the abstract, including the generalization of AlphaGo Zero, the tabula‑rasa learning from self‑play with only game rules, the 24‑hour training achieving superhuman play in chess, shogi and Go, and defeating world‑champion programs.",
+        "score": 5
+      }
+    }
+  ]
+}
