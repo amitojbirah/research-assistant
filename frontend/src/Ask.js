@@ -6,12 +6,7 @@ function Ask({ token, setPage }) {
     const [answer, setAnswer] = useState('');
     const [loading, setLoading] = useState(false);
 
-    // TODO 4: create async function "handleAsk" that:
-    //         - sets loading to true
-    //         - calls GET http://localhost:8080/api/papers/ask?question={question}
-    //         - with Authorization: Bearer {token} header
-    //         - sets answer to response.answer
-    //         - sets loading to false
+
     const handleAsk = async () => {
         setLoading(true);
         try {

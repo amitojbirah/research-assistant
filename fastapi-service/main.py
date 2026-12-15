@@ -8,16 +8,10 @@ from dotenv import load_dotenv
 import chromadb
 from sentence_transformers import SentenceTransformer
 
-# TODO 1: import chromadb
-# TODO 2: import SentenceTransformer from sentence_transformers
-
 load_dotenv()
 app = FastAPI()
 client = Groq(api_key=os.getenv("GROQ_API_KEY"))
 
-# TODO 3: create a ChromaDB client (use chromadb.PersistentClient with path="./chroma_db")
-# TODO 4: create or get a collection called "papers" from the client
-# TODO 5: create a SentenceTransformer model using "all-MiniLM-L6-v2"
 chroma_client = chromadb.PersistentClient(path="./chroma_db")
 collection = chroma_client.get_or_create_collection(name="papers")
 embedding_model = SentenceTransformer("all-MiniLM-L6-v2")
@@ -83,10 +77,7 @@ def search_papers(q: str):
             "published": entry.find("atom:published", namespace).text,
         })
 
-    # TODO 6: loop through papers, for each paper:
-    #         - combine title + summary into one string
-    #         - embed it using the model
-    #         - store in ChromaDB collection with a unique id and the paper as metadata
+
 
     for paper in papers:
         combined_text = paper_text(paper)
@@ -99,11 +90,6 @@ def search_papers(q: str):
 
     return papers
 
-# TODO 7: create a new GET endpoint "/ask" that takes a question: str parameter
-#         - embed the question
-#         - query ChromaDB for 3 most relevant results
-#         - build a prompt with those results as context
-#         - send to Groq and return the answer
 
 @app.get("/ask")
 def ask(question: str):

@@ -6,12 +6,6 @@ function Search({ token, setPage }) {
     const [papers, setPapers] = useState([]);
     const [loading, setLoading] = useState(false);
 
-    // TODO 4: create async function "handleSearch" that:
-    //         - sets loading to true
-    //         - calls GET http://localhost:8080/api/papers/search?query={query}
-    //         - with Authorization: Bearer {token} header
-    //         - sets papers to the response data
-    //         - sets loading to false
     const handleSearch = async () => {
         console.log("Token:", token);
         setLoading(true);

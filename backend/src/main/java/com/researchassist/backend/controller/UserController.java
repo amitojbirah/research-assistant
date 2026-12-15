@@ -30,17 +30,13 @@ public class UserController {
 
     @GetMapping("/me")
 public ResponseEntity<Users> getCurrentUser() {
-    // TODO: Get email from SecurityContext
-    // Hint: SecurityContextHolder.getContext().getAuthentication().getName()
+
     String email = SecurityContextHolder.getContext().getAuthentication().getName();
     
-    // TODO: Find user by email
-    // Hint: userRepository.findByEmail(email)
-    //       It returns Optional<Users>, use .orElseThrow()
+
     Users user = userRepository.findByEmail(email).orElseThrow(()-> new RuntimeException("User not found"));
     
-    // TODO: Return the user
-    // Hint: ResponseEntity.ok(user)
+
     return ResponseEntity.ok(user);
 }
 

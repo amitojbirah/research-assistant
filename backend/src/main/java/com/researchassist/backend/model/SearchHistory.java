@@ -15,38 +15,19 @@ import java.time.LocalDateTime;
 @AllArgsConstructor
 public class SearchHistory {
     
-    // TODO 1: Add ID field
-    // Should be:
-    //   - @Id
-    //   - @GeneratedValue(strategy = GenerationType.IDENTITY)
-    //   - private Long id;
+
     @Id
     @GeneratedValue( strategy = GenerationType.IDENTITY)
     private Long id;
 
 
     
-    // TODO 2: Add userId field
-    // Should be:
-    //   - @Column(name = "user_id", nullable = false)
-    //   - private Long userId;
     @Column(name = "user_id", nullable =false)
     private Long userId;
 
     
-    // TODO 3: Add query field (what they searched)
-    // Should be:
-    //   - @Column(nullable = false)
-    //   - private String query;
     @Column(nullable =false)
     private String query;
-
-    
-    // TODO 4: Add searchedAt timestamp
-    // Should be:
-    //   - @CreationTimestamp
-    //   - @Column(name = "searched_at", updatable = false)
-    //   - private LocalDateTime searchedAt;
     @CreationTimestamp
     @Column(name="searched_at",updatable=false)
     private LocalDateTime searchedAt;
