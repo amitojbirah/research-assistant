@@ -27,31 +27,22 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
             FilterChain filterChain
     ) throws ServletException, IOException {
         
-        // TODO 1: Get the "Authorization" header from request
-        // Hint: request.getHeader("Authorization")
         String header = request.getHeader("Authorization");
         
-        // TODO 2: Check if header is null OR doesn't start with "Bearer "
-        // If so, skip JWT validation and continue with the request
         if (header==null ||  !header.startsWith("Bearer ")) {
             filterChain.doFilter(request, response);
             return;
         }
         
-        // TODO 3: Extract token (remove "Bearer " prefix - that's 7 characters)
-        // Hint: Use substring(7)
         String token = header.substring(7);
         
-        // TODO 4: Extract email from token
-        // Hint: Use jwtUtil.extractEmail(token)
         String email = jwtUtil.extractEmail(token);
         System.out.println("=== JWT DEBUG ===");
         System.out.println("Token: " + token.substring(0, 20) + "...");
 System.out.println("Email: " + email);
 System.out.println("Valid: " + jwtUtil.validateToken(token, email));
 System.out.println("=================");
-        // TODO 5: Validate the token
-        // Hint: Use jwtUtil.validateToken(token, email)
+ 
         if (jwtUtil.validateToken(token,email)) {
             // Create authentication object
             UsernamePasswordAuthenticationToken authentication = 
